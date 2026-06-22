@@ -1,11 +1,11 @@
-"""Model picker always exposes Harness Agent rows."""
-from jarvis.constants.providers import PROVIDER_HARNESS_AGENT
-from jarvis.tui.model_modal import model_picker_rows, _BUILTIN_HARNESS_ROWS
+"""Model picker always exposes Lumo rows."""
+from lumo.constants.providers import PROVIDER_LUMO
+from lumo.tui.model_modal import model_picker_rows, _BUILTIN_LUMO_ROWS
 
 
-def test_model_picker_rows_always_includes_harness_agent():
+def test_model_picker_rows_always_includes_lumo_agent():
     rows = model_picker_rows()
-    harness = [(src, mid) for src, mid, _ in rows if src == PROVIDER_HARNESS_AGENT]
-    assert len(harness) >= len(_BUILTIN_HARNESS_ROWS)
-    assert rows[0][0] == PROVIDER_HARNESS_AGENT
+    lumo_rows = [(src, mid) for src, mid, _ in rows if src == PROVIDER_LUMO]
+    assert len(lumo_rows) >= len(_BUILTIN_LUMO_ROWS)
+    assert rows[0][0] == PROVIDER_LUMO
     assert rows[0][1] == "deepseek-v4-flash-free"

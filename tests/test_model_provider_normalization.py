@@ -1,5 +1,5 @@
 """Model ↔ provider compatibility normalization."""
-from jarvis.constants.providers import (
+from lumo.constants.providers import (
     CODEX_DEFAULT_MODEL,
     OPENCODE_DEFAULT_MODEL,
     PROVIDER_OPENAI_CODEX,

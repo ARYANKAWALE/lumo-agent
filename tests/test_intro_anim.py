@@ -3,7 +3,7 @@ import asyncio
 
 import pytest
 
-from jarvis.tui.intro_anim import shine_frame, sweep_centers, _blend
+from lumo.tui.intro_anim import shine_frame, sweep_centers, _blend
 
 
 ART = (
@@ -42,12 +42,12 @@ def test_sweep_centers_cover_full_width():
 
 @pytest.fixture()
 def hermetic_app(monkeypatch):
-    """JarvisTUI with startup side effects stubbed out."""
-    monkeypatch.setenv("HARNESS_SKIP_UPDATE", "1")
+    """LumoTUI with startup side effects stubbed out."""
+    monkeypatch.setenv("LUMO_SKIP_UPDATE", "1")
 
-    import jarvis.updater as updater
-    import jarvis.mcp.registry as mcp_registry
-    import jarvis.storage.sessions as sessions
+    import lumo.updater as updater
+    import lumo.mcp.registry as mcp_registry
+    import lumo.storage.sessions as sessions
 
     monkeypatch.setattr(updater, "maybe_update_and_reexec", lambda: None)
     monkeypatch.setattr(
@@ -57,9 +57,9 @@ def hermetic_app(monkeypatch):
     monkeypatch.setattr(sessions, "db_init", lambda: None)
     monkeypatch.setattr(sessions, "db_create_session", lambda model: None)
 
-    from jarvis.tui.app import JarvisTUI
+    from lumo.tui.app import LumoTUI
 
-    return JarvisTUI
+    return LumoTUI
 
 
 def test_intro_sweep_then_settles_into_banner(hermetic_app):
@@ -78,8 +78,8 @@ def test_intro_sweep_then_settles_into_banner(hermetic_app):
             await pilot.pause(1.5)
             rendered = "\n".join(strip.text for strip in log.lines)
             assert "██" in rendered, "art missing after settle"
-            assert "JARVIS v" in rendered, "welcome card missing after settle"
-            assert rendered.count("JARVIS v") == 1, "welcome card duplicated"
+            assert "LUMO v" in rendered, "welcome card missing after settle"
+            assert rendered.count("LUMO v") == 1, "welcome card duplicated"
 
     asyncio.run(run())
 
@@ -95,6 +95,6 @@ def test_intro_abort_guard_keeps_foreign_writes(hermetic_app):
             await pilot.pause(1.5)
             rendered = "\n".join(strip.text for strip in log.lines)
             assert "user-was-here" in rendered, "foreign write was eaten by the sweep"
-            assert "JARVIS v" in rendered, "intro never finished after abort"
+            assert "LUMO v" in rendered, "intro never finished after abort"
 
     asyncio.run(run())

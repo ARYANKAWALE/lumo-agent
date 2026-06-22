@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Test the Jarvis install script in an isolated environment.
+# Test the Atlas install script in an isolated environment.
 #
-# Does NOT touch your real ~/.local, ~/.zshrc, or existing jarvis install.
+# Does NOT touch your real ~/.local, ~/.zshrc, or existing atlas install.
 # Uses a throwaway HOME under /tmp (or a Docker container if you pass --docker).
 #
 # Usage:
@@ -20,7 +20,7 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 MODE="${1:-remote}"
-RUN_ID="jarvis-install-test-$(date +%s)"
+RUN_ID="atlas-install-test-$(date +%s)"
 TEST_HOME="/tmp/${RUN_ID}"
 INSTALL_DIR="${TEST_HOME}/.local/share/harness-agent"
 BIN_DIR="${TEST_HOME}/.local/bin"
@@ -72,13 +72,13 @@ verify() {
   echo
   echo "==> verifying install..."
 
-  if [ ! -x "${INSTALL_DIR}/.venv/bin/jarvis" ]; then
-    echo "FAIL: jarvis binary missing at ${INSTALL_DIR}/.venv/bin/jarvis" >&2
+  if [ ! -x "${INSTALL_DIR}/.venv/bin/atlas" ]; then
+    echo "FAIL: atlas binary missing at ${INSTALL_DIR}/.venv/bin/atlas" >&2
     exit 1
   fi
 
-  if [ ! -L "${BIN_DIR}/jarvis" ]; then
-    echo "FAIL: symlink missing at ${BIN_DIR}/jarvis" >&2
+  if [ ! -L "${BIN_DIR}/atlas" ]; then
+    echo "FAIL: symlink missing at ${BIN_DIR}/atlas" >&2
     exit 1
   fi
 
@@ -86,7 +86,7 @@ verify() {
 import importlib
 import sys
 
-required = ("anthropic", "openai", "rich", "textual", "mcp", "jarvis")
+required = ("anthropic", "openai", "rich", "textual", "mcp", "atlas")
 missing = []
 for name in required:
     try:
@@ -100,8 +100,8 @@ if missing:
 print("OK: all required packages import")
 PY
 
-  "${INSTALL_DIR}/.venv/bin/jarvis" --help >/dev/null
-  echo "OK: jarvis --help"
+  "${INSTALL_DIR}/.venv/bin/atlas" --help >/dev/null
+  echo "OK: atlas --help"
 
   # Confirm we did not touch the real home install paths
   if [ -d "${HOME}/.local/share/harness-agent" ] && [ "${HOME}" != "${TEST_HOME}" ]; then
@@ -113,7 +113,7 @@ PY
   echo "Full log: ${LOG_FILE}"
   if [ "${KEEP:-0}" = "1" ]; then
     echo "Kept test home at: ${TEST_HOME}"
-    echo "Try: ${BIN_DIR}/jarvis --help"
+    echo "Try: ${BIN_DIR}/atlas --help"
   else
     echo "Test artifacts will be removed on exit (set KEEP=1 to keep them)."
   fi
@@ -137,11 +137,11 @@ run_docker() {
       apt-get update -qq
       DEBIAN_FRONTEND=noninteractive apt-get install -y -qq curl git python3 python3-venv python3-pip ca-certificates >/dev/null
       export HOME=/root
-      export JARVIS_INSTALL_DIR=/opt/jarvis-test
+      export JARVIS_INSTALL_DIR=/opt/atlas-test
       export JARVIS_BIN_DIR=/usr/local/bin
       curl -fsSL "https://raw.githubusercontent.com/PrajsRamteke/harness-agent/${JARVIS_BRANCH}/scripts/install" | bash
-      jarvis --help >/dev/null
-      /opt/jarvis-test/.venv/bin/python -c "import openai, anthropic, jarvis; print(\"imports OK\")"
+      atlas --help >/dev/null
+      /opt/atlas-test/.venv/bin/python -c "import openai, anthropic, atlas; print(\"imports OK\")"
       echo "PASS: docker install test succeeded"
     ' 2>&1 | tee "${LOG_FILE}"
 }

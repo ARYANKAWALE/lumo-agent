@@ -1,5 +1,5 @@
 """QR ASCII helper tests."""
-from jarvis.web.qr_ascii import qr_ascii, qr_dimensions
+from lumo.web.qr_ascii import qr_ascii, qr_dimensions
 
 
 def test_qr_ascii_returns_matrix():

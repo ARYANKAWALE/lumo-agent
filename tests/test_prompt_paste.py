@@ -1,7 +1,7 @@
 import unittest
 from unittest import mock
 
-from jarvis.tui.app import PromptArea
+from lumo.tui.app import PromptArea
 
 
 class PromptAreaPasteTests(unittest.IsolatedAsyncioTestCase):

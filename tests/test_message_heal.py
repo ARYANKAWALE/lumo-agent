@@ -5,9 +5,9 @@ import sqlite3
 import unittest
 from pathlib import Path
 
-import jarvis.state as state
-from jarvis.auth.opencode_client import _anthropic_messages_to_openai
-from jarvis.repl.stream import _heal_message_history
+import lumo.state as state
+from lumo.auth.opencode_client import _anthropic_messages_to_openai
+from lumo.repl.stream import _heal_message_history
 
 
 def _orphan_tool_indices(messages: list[dict]) -> list[int]:
@@ -92,7 +92,7 @@ class MessageHealTests(unittest.TestCase):
         )
 
     def test_session_1706_shape_heals(self):
-        db = Path.home() / ".config/harness-agent/sessions.db"
+        db = Path.home() / ".config/lumo-agent/sessions.db"
         if not db.exists():
             self.skipTest("no local sessions.db")
         conn = sqlite3.connect(db)

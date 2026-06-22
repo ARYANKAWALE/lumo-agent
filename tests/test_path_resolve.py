@@ -2,8 +2,8 @@ import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from jarvis.path_resolve import robust_resolve
-from jarvis.constants import set_cwd
+from lumo.path_resolve import robust_resolve
+from lumo.constants import set_cwd
 
 
 class PathResolveTests(unittest.TestCase):

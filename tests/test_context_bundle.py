@@ -1,7 +1,7 @@
 """Tests for budget-aware context bundles."""
 import unittest
 
-from jarvis.tools import context as ctx
+from lumo.tools import context as ctx
 
 
 class TestBundleBudget(unittest.TestCase):
@@ -24,7 +24,7 @@ class TestBundleBudget(unittest.TestCase):
         self.assertEqual(ctx._normalize_mode("bogus", "skeleton"), "skeleton")
 
     def test_build_bundle_manifest_no_disk_read(self):
-        items = [("jarvis/tools/context.py", "requested")]
+        items = [("lumo/tools/context.py", "requested")]
         out = ctx._build_bundle(
             items,
             mode="manifest",
@@ -35,7 +35,7 @@ class TestBundleBudget(unittest.TestCase):
         self.assertIn(ctx.BUNDLE_MARKER, out)
         self.assertIn("manifest=1", out)
         self.assertIn("disk_read≈0 chars", out)
-        self.assertIn("jarvis/tools/context.py", out)
+        self.assertIn("lumo/tools/context.py", out)
         self.assertNotIn("def resolve_context", out)
 
     def test_build_bundle_skeleton_skips_related_body(self):
@@ -83,15 +83,15 @@ class TestBundleBudget(unittest.TestCase):
         self.assertIn("tests/test_login.py", tests)
 
     def test_python_module_index_resolves_absolute_import(self):
-        files = [__import__("pathlib").Path("jarvis/tools/context.py")]
+        files = [__import__("pathlib").Path("lumo/tools/context.py")]
         orig = ctx._rel_path
         ctx._rel_path = lambda p: str(p)
         try:
             mod_idx, path_idx = ctx._build_python_module_index(files)
         finally:
             ctx._rel_path = orig
-        self.assertEqual(mod_idx["jarvis.tools.context"], "jarvis/tools/context.py")
-        self.assertEqual(path_idx["jarvis/tools/context"], "jarvis/tools/context.py")
+        self.assertEqual(mod_idx["lumo.tools.context"], "lumo/tools/context.py")
+        self.assertEqual(path_idx["lumo/tools/context"], "lumo/tools/context.py")
 
     def test_graph_is_stale_detects_deleted_files(self):
         files = [__import__("pathlib").Path("a.py")]

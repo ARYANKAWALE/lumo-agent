@@ -4,10 +4,10 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from jarvis import state
-from jarvis import project_context
-from jarvis.repl import system
-from jarvis.storage import skills
+from lumo import state
+from lumo import project_context
+from lumo.repl import system
+from lumo.storage import skills
 
 
 class LazyContextLoadingTests(unittest.TestCase):

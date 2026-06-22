@@ -1,8 +1,8 @@
-"""Tests for jarvis.utils.json_repair — stream-level tool-argument recovery."""
+"""Tests for lumo.utils.json_repair — stream-level tool-argument recovery."""
 
 import json
 
-from jarvis.utils.json_repair import repair_json_arguments
+from lumo.utils.json_repair import repair_json_arguments
 
 
 # ── pristine input passes through ────────────────────────────────────────
@@ -145,7 +145,7 @@ def test_bare_array_returns_none():
 
 
 def _make_stream_with_args(raw_args: str):
-    from jarvis.auth.opencode_client import _OpenCodeStream
+    from lumo.auth.opencode_client import _OpenCodeStream
 
     s = _OpenCodeStream.__new__(_OpenCodeStream)
     s._collected_text = []
@@ -174,9 +174,9 @@ def test_build_final_no_marker_on_clean_args():
 def test_run_tool_surfaces_stream_repair_note():
     from types import SimpleNamespace
 
-    from jarvis.repl.render import _run_tool
-    from jarvis.tools import FUNC
-    from jarvis.utils.tool_repair import REPAIR_NOTE_MARKER
+    from lumo.repl.render import _run_tool
+    from lumo.tools import FUNC
+    from lumo.utils.tool_repair import REPAIR_NOTE_MARKER
 
     FUNC["_fake_echo"] = lambda **kw: "ok"
     note = "recovered malformed streamed JSON arguments (test at pos 1)"

@@ -1,7 +1,7 @@
 """Repaired tool inputs surface a ⚒ indicator on dock rows."""
 
-from jarvis.repl.tool_runs import begin_wave, list_runs, register_queued, set_done, set_running
-from jarvis.utils.tool_repair import REPAIR_NOTE_MARKER, has_repair_note
+from lumo.repl.tool_runs import begin_wave, list_runs, register_queued, set_done, set_running
+from lumo.utils.tool_repair import REPAIR_NOTE_MARKER, has_repair_note
 
 
 def test_has_repair_note():
@@ -56,7 +56,7 @@ def test_multi_edit_children_inherit_repaired_flag():
 
 
 def test_dock_row_shows_repair_glyph():
-    from jarvis.tui.mixins.activity import ActivityMixin
+    from lumo.tui.mixins.activity import ActivityMixin
 
     class _Host(ActivityMixin):
         pass

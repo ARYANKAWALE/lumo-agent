@@ -10,10 +10,10 @@ import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from jarvis import constants
-from jarvis.constants import set_cwd
-from jarvis.tools.files import multi_edit
-from jarvis.utils.tool_repair import repair_tool_input
+from lumo import constants
+from lumo.constants import set_cwd
+from lumo.tools.files import multi_edit
+from lumo.utils.tool_repair import repair_tool_input
 
 
 class MultiEditScopeTests(unittest.TestCase):

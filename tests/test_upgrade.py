@@ -4,13 +4,13 @@ from __future__ import annotations
 from types import SimpleNamespace
 from unittest import mock
 
-from jarvis.install_sync import SyncResult
+from lumo.install_sync import SyncResult
 
 
 def test_cmd_upgrade_succeeds_after_managed_reset(monkeypatch):
-    from jarvis.commands import upgrade as upgrade_mod
+    from lumo.commands import upgrade as upgrade_mod
 
-    root = upgrade_mod.pathlib.Path("/Users/prajwal/.local/share/harness-agent")
+    root = upgrade_mod.pathlib.Path("/Users/testuser/.local/share/lumo-agent")
     printed: list[str] = []
 
     monkeypatch.setattr(upgrade_mod, "find_install_root", lambda: root)
@@ -25,7 +25,7 @@ def test_cmd_upgrade_succeeds_after_managed_reset(monkeypatch):
         lambda repo, **kwargs: SyncResult(
             ok=True,
             branch="main",
-            discarded_local=("jarvis/constants/providers.py", "tests/test_oauth.py"),
+            discarded_local=("lumo/constants/providers.py", "tests/test_oauth.py"),
             method="reset",
         ),
     )
@@ -33,12 +33,12 @@ def test_cmd_upgrade_succeeds_after_managed_reset(monkeypatch):
     reexec_called = {"n": 0}
     monkeypatch.setattr(
         upgrade_mod,
-        "reexec_jarvis",
+        "reexec_lumo",
         lambda **kwargs: reexec_called.__setitem__("n", reexec_called["n"] + 1),
     )
     monkeypatch.setattr(upgrade_mod, "VERSION", "1.0.0")
 
-    models_file = root / "jarvis" / "constants" / "models.py"
+    models_file = root / "lumo" / "constants" / "models.py"
     with mock.patch.object(
         upgrade_mod.pathlib.Path,
         "is_file",
@@ -58,7 +58,7 @@ def test_cmd_upgrade_succeeds_after_managed_reset(monkeypatch):
 
 
 def test_cmd_upgrade_aborts_on_dirty_dev_clone(monkeypatch, tmp_path):
-    from jarvis.commands import upgrade as upgrade_mod
+    from lumo.commands import upgrade as upgrade_mod
 
     (tmp_path / ".git").mkdir()
     printed: list[str] = []
@@ -74,7 +74,7 @@ def test_cmd_upgrade_aborts_on_dirty_dev_clone(monkeypatch, tmp_path):
         "sync_repo_to_remote",
         lambda repo, **kwargs: SyncResult(
             ok=False,
-            error="uncommitted local changes: jarvis/constants/providers.py",
+            error="uncommitted local changes: lumo/constants/providers.py",
         ),
     )
     pip_called = {"n": 0}

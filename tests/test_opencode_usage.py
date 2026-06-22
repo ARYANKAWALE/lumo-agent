@@ -2,7 +2,7 @@
 import unittest
 from types import SimpleNamespace
 
-from jarvis.auth.opencode_client import _get_usage_value
+from lumo.auth.opencode_client import _get_usage_value
 
 
 class OpenCodeUsageTests(unittest.TestCase):

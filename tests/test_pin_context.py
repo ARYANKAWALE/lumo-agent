@@ -4,11 +4,11 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from jarvis import state
-from jarvis.commands.context import handle_context
-from jarvis.repl import system
-from jarvis.storage import pin as pin_store
-from jarvis.storage import prefs
+from lumo import state
+from lumo.commands.context import handle_context
+from lumo.repl import system
+from lumo.storage import pin as pin_store
+from lumo.storage import prefs
 
 
 class PinContextTests(unittest.TestCase):
@@ -45,7 +45,7 @@ class PinContextTests(unittest.TestCase):
 
     def test_handle_pin_without_args_is_handled(self):
         pin_store.append_pin("line one")
-        with patch("jarvis.commands.context.render_pin_preview") as preview:
+        with patch("lumo.commands.context.render_pin_preview") as preview:
             handled, new_inp = handle_context("/pin", "")
         self.assertTrue(handled)
         self.assertIsNone(new_inp)

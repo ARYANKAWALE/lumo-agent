@@ -23,14 +23,14 @@ PROBE_METHODS = [
 
 
 async def main() -> int:
-    from jarvis.tui.app import JarvisTUI, PromptArea  # noqa: F401
-    from jarvis.tui import app as app_mod
+    from lumo.tui.app import LumoTUI, PromptArea  # noqa: F401
+    from lumo.tui import app as app_mod
 
-    # Module-level names that tests / callers import from jarvis.tui.app
-    for name in ("PromptArea", "JarvisTUI", "run", "_is_think_picker_command"):
-        assert hasattr(app_mod, name), f"jarvis.tui.app.{name} missing after refactor"
+    # Module-level names that tests / callers import from lumo.tui.app
+    for name in ("PromptArea", "LumoTUI", "run", "_is_think_picker_command"):
+        assert hasattr(app_mod, name), f"lumo.tui.app.{name} missing after refactor"
 
-    app = JarvisTUI()
+    app = LumoTUI()
     async with app.run_test() as pilot:
         await pilot.pause()
         missing = [m for m in PROBE_METHODS if not callable(getattr(app, m, None))]

@@ -2,8 +2,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from jarvis.storage import memory as storage_memory
-from jarvis.tools.memory import MEMORY_TOOLS, memory_save
+from lumo.storage import memory as storage_memory
+from lumo.tools.memory import MEMORY_TOOLS, memory_save
 
 
 class MemorySaveArgumentTests(unittest.TestCase):

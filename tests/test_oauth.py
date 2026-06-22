@@ -1,6 +1,6 @@
 """OAuth helper tests (no live network)."""
-from jarvis.auth.oauth_tokens import parse_oauth_code, parse_oauth_paste, exchange_oauth_code
-from jarvis.auth.pkce import _pkce_pair
+from lumo.auth.oauth_tokens import parse_oauth_code, parse_oauth_paste, exchange_oauth_code
+from lumo.auth.pkce import _pkce_pair
 
 
 def test_parse_oauth_code_bare():
@@ -29,9 +29,9 @@ def test_parse_oauth_code_from_callback_url():
 
 
 def test_anthropic_auth_models_for_picker():
-    from jarvis import state
-    from jarvis.auth.anthropic_models import anthropic_auth_models_for_picker
-    from jarvis.constants import ANTHROPIC_AUTH_MODEL_IDS
+    from lumo import state
+    from lumo.auth.anthropic_models import anthropic_auth_models_for_picker
+    from lumo.constants import ANTHROPIC_AUTH_MODEL_IDS
 
     state.anthropic_model_ids = None
     rows = anthropic_auth_models_for_picker()

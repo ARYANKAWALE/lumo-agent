@@ -3,8 +3,8 @@ import json
 
 import pytest
 
-from jarvis.tui.ask_user import normalize_questions, format_answers_payload, questions_to_payload
-from jarvis.tools.ask_user import ask_user_question
+from lumo.tui.ask_user import normalize_questions, format_answers_payload, questions_to_payload
+from lumo.tools.ask_user import ask_user_question
 
 
 def test_normalize_questions_minimal():

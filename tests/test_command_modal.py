@@ -1,6 +1,6 @@
 """Headless TUI tests: /command manager modal → prompt-box insertion.
 
-Uses Textual's Pilot harness via ``asyncio.run`` (no pytest-asyncio needed).
+Uses Textual's Pilot via ``asyncio.run`` (no pytest-asyncio needed).
 External side effects (auto-update, MCP auto-connect, session DB) are stubbed
 so the tests stay hermetic.
 """
@@ -12,12 +12,12 @@ import pytest
 
 @pytest.fixture()
 def hermetic_app(monkeypatch):
-    """JarvisTUI with startup side effects stubbed out."""
-    monkeypatch.setenv("HARNESS_SKIP_UPDATE", "1")
+    """LumoTUI with startup side effects stubbed out."""
+    monkeypatch.setenv("LUMO_SKIP_UPDATE", "1")
 
-    import jarvis.updater as updater
-    import jarvis.mcp.registry as mcp_registry
-    import jarvis.storage.sessions as sessions
+    import lumo.updater as updater
+    import lumo.mcp.registry as mcp_registry
+    import lumo.storage.sessions as sessions
 
     monkeypatch.setattr(updater, "maybe_update_and_reexec", lambda: None)
     monkeypatch.setattr(
@@ -27,20 +27,20 @@ def hermetic_app(monkeypatch):
     monkeypatch.setattr(sessions, "db_init", lambda: None)
     monkeypatch.setattr(sessions, "db_create_session", lambda model: None)
 
-    from jarvis.tui.app import JarvisTUI
+    from lumo.tui.app import LumoTUI
 
-    return JarvisTUI
+    return LumoTUI
 
 
 @pytest.fixture()
 def temp_commands(tmp_path, monkeypatch):
     """Point command discovery at a temp project with one command."""
-    from jarvis.storage import commands as cc
-    from jarvis import state
+    from lumo.storage import commands as cc
+    from lumo import state
 
     monkeypatch.setattr(cc, "_find_project_root", lambda: tmp_path)
     monkeypatch.setattr(state, "global_commands", False)
-    d = tmp_path / ".harness/commands"
+    d = tmp_path / ".lumo/commands"
     d.mkdir(parents=True)
     (d / "pr-description.md").write_text(
         "---\ndescription: Generate a PR description\n---\n\n"
@@ -86,7 +86,7 @@ def test_modal_t_inserts_template_for_editing(hermetic_app, temp_commands):
 
 def test_modal_delete_requires_double_press(hermetic_app, temp_commands):
     """First `d` arms the delete; second `d` removes the file."""
-    cmd_file = temp_commands / ".harness/commands/pr-description.md"
+    cmd_file = temp_commands / ".lumo/commands/pr-description.md"
 
     async def run() -> None:
         app = hermetic_app()
@@ -125,7 +125,7 @@ def test_editor_creates_command_from_form(hermetic_app, temp_commands):
             await pilot.press("ctrl+s")
             await pilot.pause(0.3)
 
-            created = temp_commands / ".harness/commands/daily-report.md"
+            created = temp_commands / ".lumo/commands/daily-report.md"
             assert created.exists()
             content = created.read_text()
             assert "name: daily-report" in content
@@ -141,7 +141,7 @@ def test_editor_edits_existing_command_prefilled(hermetic_app, temp_commands):
     """`e` opens the editor prefilled; saving updates the same file in place."""
     from textual.widgets import Input, TextArea
 
-    cmd_file = temp_commands / ".harness/commands/pr-description.md"
+    cmd_file = temp_commands / ".lumo/commands/pr-description.md"
 
     async def run() -> None:
         app = hermetic_app()
@@ -174,7 +174,7 @@ def test_editor_edits_existing_command_prefilled(hermetic_app, temp_commands):
 def test_editor_validation_keeps_input_on_screen(hermetic_app, temp_commands):
     """A bad name doesn't dismiss the editor or lose the typed template."""
     from textual.widgets import Input, TextArea
-    from jarvis.tui.command_modal import _CommandEditorScreen
+    from lumo.tui.command_modal import _CommandEditorScreen
 
     async def run() -> None:
         app = hermetic_app()
@@ -210,7 +210,7 @@ def test_typing_slash_command_opens_modal(hermetic_app, temp_commands):
             inp.text = "/command"
             await pilot.press("enter")
             await pilot.pause(0.3)
-            from jarvis.tui.command_modal import CommandManagerScreen
+            from lumo.tui.command_modal import CommandManagerScreen
             assert isinstance(app.screen, CommandManagerScreen)
             await pilot.press("escape")
             await pilot.pause(0.1)

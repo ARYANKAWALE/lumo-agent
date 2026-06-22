@@ -1,10 +1,10 @@
 import unittest
 from unittest import mock
 
-from jarvis import state
-from jarvis.mcp import scope as mcp_scope
-from jarvis.mcp.registry import as_prompt_block
-from jarvis.repl import system
+from lumo import state
+from lumo.mcp import scope as mcp_scope
+from lumo.mcp.registry import as_prompt_block
+from lumo.repl import system
 
 
 class MCPScopeTests(unittest.TestCase):
@@ -19,8 +19,8 @@ class MCPScopeTests(unittest.TestCase):
         state.global_mcp = False
         fake_config = mock.Mock()
         fake_config.list_servers.return_value = {"clickup": {}}
-        with mock.patch("jarvis.mcp.config.get_config", return_value=fake_config), \
-                mock.patch("jarvis.mcp.registry.mcp_registry.list_connected", return_value=[]):
+        with mock.patch("lumo.mcp.config.get_config", return_value=fake_config), \
+                mock.patch("lumo.mcp.registry.mcp_registry.list_connected", return_value=[]):
             block = as_prompt_block()
         self.assertIn("MCP (project-only)", block)
         self.assertIn("clickup", block)
@@ -31,18 +31,18 @@ class MCPScopeTests(unittest.TestCase):
         state.global_mcp = False
         fake_config = mock.Mock()
         fake_config.list_servers.return_value = {}
-        with mock.patch("jarvis.mcp.config.get_config", return_value=fake_config), \
-                mock.patch("jarvis.mcp.registry.mcp_registry.list_connected", return_value=[]):
+        with mock.patch("lumo.mcp.config.get_config", return_value=fake_config), \
+                mock.patch("lumo.mcp.registry.mcp_registry.list_connected", return_value=[]):
             block = as_prompt_block()
         self.assertIn("global OFF", block)
         self.assertIn("Do NOT read", block)
 
     def test_apply_mcp_scope_change_invalidates_system_cache(self):
         system._cached_body = "stale"
-        with mock.patch("jarvis.mcp.scope.reload_config") as reload, \
-                mock.patch("jarvis.mcp.scope.mcp_registry.list_connected", return_value=[]), \
-                mock.patch("jarvis.mcp.scope.mcp_registry.is_connected", return_value=False), \
-                mock.patch("jarvis.mcp.scope.mcp_registry.connect", return_value=None):
+        with mock.patch("lumo.mcp.scope.reload_config") as reload, \
+                mock.patch("lumo.mcp.scope.mcp_registry.list_connected", return_value=[]), \
+                mock.patch("lumo.mcp.scope.mcp_registry.is_connected", return_value=False), \
+                mock.patch("lumo.mcp.scope.mcp_registry.connect", return_value=None):
             cfg = mock.Mock()
             cfg.list_servers.return_value = {"clickup": {}}
             cfg.get_auto_connect.return_value = ["clickup"]
@@ -52,7 +52,7 @@ class MCPScopeTests(unittest.TestCase):
         self.assertEqual(system._cached_body, "")
 
     def test_get_config_reloads_when_global_scope_changes(self):
-        from jarvis.mcp import config as mcp_config
+        from lumo.mcp import config as mcp_config
 
         mcp_config._config = None
         state.global_mcp = False

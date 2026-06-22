@@ -2,16 +2,16 @@ import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from jarvis import prompt_refs
-from jarvis.constants import set_cwd
+from lumo import prompt_refs
+from lumo.constants import set_cwd
 
 
 class PromptRefsTests(unittest.TestCase):
     def test_extract_file_refs(self):
-        text = "Fix @README.md and @jarvis/tui/app.py please"
+        text = "Fix @README.md and @lumo/tui/app.py please"
         self.assertEqual(
             prompt_refs.extract_file_refs(text),
-            ["README.md", "jarvis/tui/app.py"],
+            ["README.md", "lumo/tui/app.py"],
         )
 
     def test_extract_quoted_path(self):
@@ -77,9 +77,9 @@ class PromptRefsTests(unittest.TestCase):
             self.assertFalse(any(".secret" in h for h in hits))
 
     def test_build_file_ref_highlights(self):
-        from jarvis.tui.prompt_highlight import build_file_ref_highlights
+        from lumo.tui.prompt_highlight import build_file_ref_highlights
 
-        text = "Fix @README.md and @jarvis/tui/app.py please"
+        text = "Fix @README.md and @lumo/tui/app.py please"
         highlights = build_file_ref_highlights(text, cursor_row=0, cursor_col=len(text))
         self.assertIn("file_ref", [span[2] for spans in highlights.values() for span in spans])
 

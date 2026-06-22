@@ -3,9 +3,9 @@ requires = ["setuptools>=61"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "harness-jarvis"
+name = "lumo-agent"
 dynamic = ["version"]
-description = "Jarvis terminal agent"
+description = "Lumo terminal agent"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
@@ -20,13 +20,14 @@ dependencies = [
 ]
 
 [tool.setuptools.dynamic]
-version = {attr = "jarvis.constants.models.VERSION"}
+version = {attr = "lumo.constants.models.VERSION"}
 
 [project.scripts]
-jarvis = "jarvis.cli:main"
+lumo = "lumo.cli:main"
+lumo-web = "lumo.web_standalone:main"
 
 [tool.setuptools.packages.find]
-include = ["harness*", "jarvis*"]
+include = ["lumo*"]
 
 [tool.setuptools.package-data]
-"jarvis.web" = ["ui.html", "static/**/*"]
+"lumo.web" = ["ui.html", "static/**/*"]

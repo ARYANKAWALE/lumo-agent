@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Verify Claude Opus 4.8 is registered in the repo AND in the live `jarvis` install.
+# Verify Claude Opus 4.8 is registered in the repo AND in the live `atlas` install.
 #
 # Usage:
-#   bash scripts/test-opus-48              # check repo + live jarvis command
+#   bash scripts/test-opus-48              # check repo + live atlas command
 #   bash scripts/test-opus-48 --repo-only  # check this git checkout only
-#   bash scripts/test-opus-48 --jarvis-only
+#   bash scripts/test-opus-48 --atlas-only
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -21,7 +21,7 @@ pick_repo_python() {
   do
     [ -n "${candidate}" ] || continue
     [ -x "${candidate}" ] || continue
-    if PYTHONPATH="${ROOT}" "${candidate}" -c "import jarvis.constants.providers" >/dev/null 2>&1; then
+    if PYTHONPATH="${ROOT}" "${candidate}" -c "import atlas.constants.providers" >/dev/null 2>&1; then
       echo "${candidate}"
       return 0
     fi
@@ -38,7 +38,7 @@ check_python() {
   run_check() {
     "${@}" - <<PY
 import sys
-from jarvis.constants.providers import (
+from atlas.constants.providers import (
     ANTHROPIC_AUTH_MODEL_IDS,
     ANTHROPIC_MODELS,
     MODEL_INFO,
@@ -78,7 +78,7 @@ if opus not in auth_picker:
 if opus not in api_picker:
     errors.append("missing from Anthropic API picker")
 
-import jarvis.constants.providers as providers_mod
+import atlas.constants.providers as providers_mod
 print(f"    module: {providers_mod.__file__}")
 
 if errors:
@@ -100,58 +100,58 @@ PY
   echo
 }
 
-resolve_jarvis_python() {
-  local jarvis_bin
-  jarvis_bin="$(command -v jarvis 2>/dev/null || true)"
-  if [ -z "${jarvis_bin}" ]; then
-    echo "WARN: jarvis not found on PATH" >&2
+resolve_atlas_python() {
+  local atlas_bin
+  atlas_bin="$(command -v atlas 2>/dev/null || true)"
+  if [ -z "${atlas_bin}" ]; then
+    echo "WARN: atlas not found on PATH" >&2
     return 1
   fi
-  echo "    jarvis: ${jarvis_bin}" >&2
-  head -1 "${jarvis_bin}" | sed 's/^#!//' | tr -d '\r'
+  echo "    atlas: ${atlas_bin}" >&2
+  head -1 "${atlas_bin}" | sed 's/^#!//' | tr -d '\r'
 }
 
 case "${MODE}" in
   --repo-only|repo-only)
-    REPO_PY="$(pick_repo_python)" || { echo "FAIL: no python can import jarvis from ${ROOT}" >&2; exit 1; }
+    REPO_PY="$(pick_repo_python)" || { echo "FAIL: no python can import atlas from ${ROOT}" >&2; exit 1; }
     check_python "repo checkout (${ROOT})" "${REPO_PY}" 1
     ;;
-  --jarvis-only|jarvis-only)
-    JARVIS_PY="$(resolve_jarvis_python)" || exit 1
-    check_python "live jarvis command" "${JARVIS_PY}"
+  --atlas-only|atlas-only)
+    ATLAS_PY="$(resolve_atlas_python)" || exit 1
+    check_python "live atlas command" "${ATLAS_PY}"
     ;;
   --help|-h)
     sed -n '2,8p' "$0"
     exit 0
     ;;
   --all|all|"")
-    REPO_PY="$(pick_repo_python)" || { echo "FAIL: no python can import jarvis from ${ROOT}" >&2; exit 1; }
+    REPO_PY="$(pick_repo_python)" || { echo "FAIL: no python can import atlas from ${ROOT}" >&2; exit 1; }
     check_python "repo checkout (${ROOT})" "${REPO_PY}" 1
 
-    if JARVIS_PY="$(resolve_jarvis_python)"; then
-      check_python "live jarvis command" "${JARVIS_PY}" 0
+    if ATLAS_PY="$(resolve_atlas_python)"; then
+      check_python "live atlas command" "${JARVIS_PY}" 0
     else
       FAIL=1
     fi
 
-    REPO_MODULE="$(env PYTHONPATH="${ROOT}" "${REPO_PY}" -c "import jarvis.constants.providers as p; print(p.__file__)" 2>/dev/null || true)"
+    REPO_MODULE="$(env PYTHONPATH="${ROOT}" "${REPO_PY}" -c "import atlas.constants.providers as p; print(p.__file__)" 2>/dev/null || true)"
     JARVIS_MODULE=""
-    if JARVIS_PY="$(resolve_jarvis_python 2>/dev/null)"; then
-      JARVIS_MODULE="$("${JARVIS_PY}" -c "import jarvis.constants.providers as p; print(p.__file__)" 2>/dev/null || true)"
+    if ATLAS_PY="$(resolve_atlas_python 2>/dev/null)"; then
+      JARVIS_MODULE="$("${JARVIS_PY}" -c "import atlas.constants.providers as p; print(p.__file__)" 2>/dev/null || true)"
     fi
     if [ -n "${REPO_MODULE}" ] && [ -n "${JARVIS_MODULE}" ] && [ "${REPO_MODULE}" != "${JARVIS_MODULE}" ]; then
-      echo "NOTE: repo and live jarvis load different code (both passed Opus 4.8 checks):"
+      echo "NOTE: repo and live atlas load different code (both passed Opus 4.8 checks):"
       echo "  repo:   ${REPO_MODULE}"
-      echo "  jarvis: ${JARVIS_MODULE}"
+      echo "  atlas: ${JARVIS_MODULE}"
       echo
-      echo "To make \`jarvis\` use this repo directly:"
+      echo "To make \`atlas\` use this repo directly:"
       echo "  cd ${ROOT}"
       echo "  ~/.local/share/harness-agent/.venv/bin/pip install -e ."
-      echo "  # then quit and restart jarvis"
+      echo "  # then quit and restart atlas"
     fi
     ;;
   *)
-    echo "unknown mode: ${MODE} (use --all, --repo-only, or --jarvis-only)" >&2
+    echo "unknown mode: ${MODE} (use --all, --repo-only, or --atlas-only)" >&2
     exit 1
     ;;
 esac

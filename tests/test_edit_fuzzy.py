@@ -4,8 +4,8 @@ import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from jarvis.constants import set_cwd
-from jarvis.tools.files import (
+from lumo.constants import set_cwd
+from lumo.tools.files import (
     _apply_text_edit,
     _whitespace_tolerant_spans,
     edit_file,

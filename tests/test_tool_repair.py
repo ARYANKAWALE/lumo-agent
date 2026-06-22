@@ -4,7 +4,7 @@ import json
 import unittest
 from typing import Any
 
-from jarvis.utils.tool_repair import (
+from lumo.utils.tool_repair import (
     repair_tool_input,
     _get_schema,
     _fix_null_values,
@@ -18,7 +18,7 @@ from jarvis.utils.tool_repair import (
     _fix_boolean_strings,
     _fix_coerce_to_string,
 )
-from jarvis.tools import FUNC, TOOL_GROUPS, TOOL_NAME_TO_GROUP
+from lumo.tools import FUNC, TOOL_GROUPS, TOOL_NAME_TO_GROUP
 
 # ── fixtures ─────────────────────────────────────────────────────────────
 
@@ -385,7 +385,7 @@ class TestFixMarkdownPaths(unittest.TestCase):
 
 class TestFixPathCleanup(unittest.TestCase):
     def test_unwraps_single_element_list_for_path(self):
-        from jarvis.utils.tool_repair import _fix_path_cleanup
+        from lumo.utils.tool_repair import _fix_path_cleanup
 
         data, log = _fix_path_cleanup(
             {"path": ["main.py"]},
@@ -397,7 +397,7 @@ class TestFixPathCleanup(unittest.TestCase):
         self.assertIn("unwrapped", log[0])
 
     def test_trims_whitespace_from_path(self):
-        from jarvis.utils.tool_repair import _fix_path_cleanup
+        from lumo.utils.tool_repair import _fix_path_cleanup
 
         data, log = _fix_path_cleanup(
             {"path": "  main.py  "},
@@ -409,7 +409,7 @@ class TestFixPathCleanup(unittest.TestCase):
         self.assertIn("whitespace", log[0])
 
     def test_does_not_unwrap_multi_element_list(self):
-        from jarvis.utils.tool_repair import _fix_path_cleanup
+        from lumo.utils.tool_repair import _fix_path_cleanup
 
         data, log = _fix_path_cleanup(
             {"path": ["a.py", "b.py"]},
@@ -420,7 +420,7 @@ class TestFixPathCleanup(unittest.TestCase):
         self.assertEqual(log, [])
 
     def test_skips_non_path_field(self):
-        from jarvis.utils.tool_repair import _fix_path_cleanup
+        from lumo.utils.tool_repair import _fix_path_cleanup
 
         data, log = _fix_path_cleanup(
             {"content": ["line1", "line2"]},
@@ -431,7 +431,7 @@ class TestFixPathCleanup(unittest.TestCase):
         self.assertEqual(log, [])
 
     def test_no_op_on_correct_path(self):
-        from jarvis.utils.tool_repair import _fix_path_cleanup
+        from lumo.utils.tool_repair import _fix_path_cleanup
 
         data, log = _fix_path_cleanup(
             {"path": "main.py"},
@@ -444,7 +444,7 @@ class TestFixPathCleanup(unittest.TestCase):
 
 class TestFixBooleanStrings(unittest.TestCase):
     def test_coerces_string_true(self):
-        from jarvis.utils.tool_repair import _fix_boolean_strings
+        from lumo.utils.tool_repair import _fix_boolean_strings
 
         props = {"force": {"type": "boolean"}}
         data, log = _fix_boolean_strings({"force": "true"}, props, set())
@@ -452,7 +452,7 @@ class TestFixBooleanStrings(unittest.TestCase):
         self.assertEqual(len(log), 1)
 
     def test_coerces_string_false(self):
-        from jarvis.utils.tool_repair import _fix_boolean_strings
+        from lumo.utils.tool_repair import _fix_boolean_strings
 
         props = {"force": {"type": "boolean"}}
         data, log = _fix_boolean_strings({"force": "false"}, props, set())
@@ -460,7 +460,7 @@ class TestFixBooleanStrings(unittest.TestCase):
         self.assertEqual(len(log), 1)
 
     def test_coerces_mixed_case(self):
-        from jarvis.utils.tool_repair import _fix_boolean_strings
+        from lumo.utils.tool_repair import _fix_boolean_strings
 
         props = {"force": {"type": "boolean"}}
         data, log = _fix_boolean_strings({"force": "True"}, props, set())
@@ -468,7 +468,7 @@ class TestFixBooleanStrings(unittest.TestCase):
         self.assertEqual(len(log), 1)
 
     def test_skips_correct_bool(self):
-        from jarvis.utils.tool_repair import _fix_boolean_strings
+        from lumo.utils.tool_repair import _fix_boolean_strings
 
         props = {"force": {"type": "boolean"}}
         data, log = _fix_boolean_strings({"force": True}, props, set())
@@ -476,7 +476,7 @@ class TestFixBooleanStrings(unittest.TestCase):
         self.assertEqual(log, [])
 
     def test_skips_non_boolean_field(self):
-        from jarvis.utils.tool_repair import _fix_boolean_strings
+        from lumo.utils.tool_repair import _fix_boolean_strings
 
         props = {"cmd": {"type": "string"}}
         data, log = _fix_boolean_strings({"cmd": "true"}, props, {"cmd"})
@@ -484,7 +484,7 @@ class TestFixBooleanStrings(unittest.TestCase):
         self.assertEqual(log, [])
 
     def test_coerces_int_to_bool(self):
-        from jarvis.utils.tool_repair import _fix_boolean_strings
+        from lumo.utils.tool_repair import _fix_boolean_strings
 
         props = {"force": {"type": "boolean"}}
         data, log = _fix_boolean_strings({"force": 1}, props, set())
@@ -494,7 +494,7 @@ class TestFixBooleanStrings(unittest.TestCase):
 
 class TestFixCoerceToString(unittest.TestCase):
     def test_serialises_dict_to_json(self):
-        from jarvis.utils.tool_repair import _fix_coerce_to_string
+        from lumo.utils.tool_repair import _fix_coerce_to_string
 
         data, log = _fix_coerce_to_string(
             {"content": {"key": "value", "nested": [1, 2]}},
@@ -507,7 +507,7 @@ class TestFixCoerceToString(unittest.TestCase):
         self.assertEqual(len(log), 1)
 
     def test_serialises_list_to_json(self):
-        from jarvis.utils.tool_repair import _fix_coerce_to_string
+        from lumo.utils.tool_repair import _fix_coerce_to_string
 
         data, log = _fix_coerce_to_string(
             {"content": ["line1", "line2", "line3"]},
@@ -519,7 +519,7 @@ class TestFixCoerceToString(unittest.TestCase):
         self.assertEqual(len(log), 1)
 
     def test_coerces_number_to_string(self):
-        from jarvis.utils.tool_repair import _fix_coerce_to_string
+        from lumo.utils.tool_repair import _fix_coerce_to_string
 
         data, log = _fix_coerce_to_string(
             {"content": 12345},
@@ -530,7 +530,7 @@ class TestFixCoerceToString(unittest.TestCase):
         self.assertEqual(len(log), 1)
 
     def test_coerces_bool_to_string(self):
-        from jarvis.utils.tool_repair import _fix_coerce_to_string
+        from lumo.utils.tool_repair import _fix_coerce_to_string
 
         data, log = _fix_coerce_to_string(
             {"content": True},
@@ -541,7 +541,7 @@ class TestFixCoerceToString(unittest.TestCase):
         self.assertEqual(len(log), 1)
 
     def test_skips_correct_string(self):
-        from jarvis.utils.tool_repair import _fix_coerce_to_string
+        from lumo.utils.tool_repair import _fix_coerce_to_string
 
         data, log = _fix_coerce_to_string(
             {"content": "hello world"},
@@ -552,7 +552,7 @@ class TestFixCoerceToString(unittest.TestCase):
         self.assertEqual(log, [])
 
     def test_skips_null(self):
-        from jarvis.utils.tool_repair import _fix_coerce_to_string
+        from lumo.utils.tool_repair import _fix_coerce_to_string
 
         data, log = _fix_coerce_to_string(
             {"content": None},
@@ -563,7 +563,7 @@ class TestFixCoerceToString(unittest.TestCase):
         self.assertEqual(log, [])
 
     def test_skips_non_string_field(self):
-        from jarvis.utils.tool_repair import _fix_coerce_to_string
+        from lumo.utils.tool_repair import _fix_coerce_to_string
 
         data, log = _fix_coerce_to_string(
             {"offset": {"bad": "dict"}},

@@ -1,0 +1,62 @@
+"""Filesystem paths used by the agent."""
+import pathlib
+import sys
+
+CWD = pathlib.Path.cwd()
+CONFIG_DIR = pathlib.Path.home() / ".config" / "lumo-agent"
+
+# New canonical home for user-authored agents + skills (~/.lumo/).
+# Read alongside the legacy CONFIG_DIR locations so existing users keep working.
+LUMO_HOME = pathlib.Path.home() / ".lumo"
+LUMO_AGENTS_DIR = LUMO_HOME / "agents"
+LUMO_SKILLS_DIR = LUMO_HOME / "skills"
+LUMO_COMMANDS_DIR = LUMO_HOME / "commands"
+LUMO_SETTINGS_FILE = LUMO_HOME / "settings.json"
+
+# Project-local Lumo directory (per-repo .lumo/).
+PROJECT_LUMO_DIRNAME = ".lumo"
+PROJECT_AGENTS_DIRNAME = ".lumo/agents"
+PROJECT_SKILLS_DIRNAME = ".lumo/skills"
+PROJECT_COMMANDS_DIRNAME = ".lumo/commands"
+PROJECT_LUMO_SETTINGS = ".lumo/settings.json"
+
+
+def set_cwd(path: str | pathlib.Path) -> pathlib.Path:
+    """Update Lumo' project root across already-imported modules."""
+    new_cwd = pathlib.Path(path).expanduser().resolve()
+    global CWD
+    CWD = new_cwd
+
+    for name, mod in list(sys.modules.items()):
+        if not name.startswith("lumo.") or mod is None:
+            continue
+        if hasattr(mod, "CWD"):
+            try:
+                setattr(mod, "CWD", new_cwd)
+            except Exception:
+                pass
+    return new_cwd
+
+SESSIONS_LIST_LIMIT = 50
+SESSION_TITLE_MAX_LENGTH = 80
+KEY_FILE = CONFIG_DIR / "key"
+OPENROUTER_KEY_FILE = CONFIG_DIR / "openrouter_key"
+OPENCODE_KEY_FILE = CONFIG_DIR / "opencode_key"
+OPENCODE_ZEN_KEY_FILE = CONFIG_DIR / "opencode_zen_key"
+KIMCHI_KEY_FILE = CONFIG_DIR / "kimchi_key"
+OAUTH_FILE = CONFIG_DIR / "oauth.json"
+CODEX_OAUTH_FILE = CONFIG_DIR / "codex_oauth.json"
+AUTH_MODE_FILE = CONFIG_DIR / "auth_mode"
+PROVIDER_FILE = CONFIG_DIR / "provider"
+HIST_FILE = CONFIG_DIR / "history.json"
+NOTES_FILE = CONFIG_DIR / "notes.md"
+PIN_FILE = CONFIG_DIR / "pinned.txt"
+ALIAS_FILE = CONFIG_DIR / "aliases.json"
+SESSIONS_DB = CONFIG_DIR / "sessions.db"
+MEMORY_FILE = CONFIG_DIR / "memory.json"
+LESSONS_FILE = CONFIG_DIR / "lessons.json"
+LAST_MODEL_FILE = CONFIG_DIR / "last_model.json"
+LAST_THEME_FILE = CONFIG_DIR / "last_theme.json"
+SKILLS_CONFIG_FILE = CONFIG_DIR / "skills_config.json"
+THINK_CONFIG_FILE = CONFIG_DIR / "think_config.json"
+MCP_PREFS_FILE = CONFIG_DIR / "mcp_config.json"

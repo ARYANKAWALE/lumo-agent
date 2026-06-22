@@ -1,7 +1,7 @@
-"""Tests for jarvis.utils.clipboard — clean-copy helpers used by ⌃Y and /copy."""
+"""Tests for lumo.utils.clipboard — clean-copy helpers used by ⌃Y and /copy."""
 import pytest
 
-from jarvis.utils.clipboard import (
+from lumo.utils.clipboard import (
     conversation_plain_text,
     extract_last_code_block,
     normalize_copy_text,
@@ -108,8 +108,8 @@ def test_conversation_empty():
 @pytest.fixture()
 def _copies(monkeypatch):
     """Capture what /copy puts on the clipboard; silence console output."""
-    import jarvis.commands.context as ctx
-    from jarvis import state
+    import lumo.commands.context as ctx
+    from lumo import state
 
     copied: list[str] = []
     monkeypatch.setattr(ctx, "_copy_to_clipboard", lambda t: copied.append(t) or True)
@@ -120,7 +120,7 @@ def _copies(monkeypatch):
 
 
 def test_copy_default_copies_last_reply(_copies):
-    from jarvis.commands.context import handle_context
+    from lumo.commands.context import handle_context
 
     handled, new_inp = handle_context("/copy", "")
     assert handled and new_inp is None
@@ -128,22 +128,22 @@ def test_copy_default_copies_last_reply(_copies):
 
 
 def test_copy_code_copies_last_code_block(_copies):
-    from jarvis.commands.context import handle_context
+    from lumo.commands.context import handle_context
 
     handle_context("/copy", "code")
     assert _copies == ["code()"]
 
 
 def test_copy_all_copies_conversation(_copies):
-    from jarvis.commands.context import handle_context
+    from lumo.commands.context import handle_context
 
     handle_context("/copy", "all")
     assert _copies and "## You" in _copies[0]
 
 
 def test_copy_nothing_to_copy(monkeypatch):
-    import jarvis.commands.context as ctx
-    from jarvis import state
+    import lumo.commands.context as ctx
+    from lumo import state
 
     copied: list[str] = []
     monkeypatch.setattr(ctx, "_copy_to_clipboard", lambda t: copied.append(t) or True)

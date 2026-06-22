@@ -1,5 +1,5 @@
 """multi_edit expands into parallel file dock rows like read_file."""
-from jarvis.repl.tool_runs import (
+from lumo.repl.tool_runs import (
     begin_wave,
     expand_dock_tool_use,
     list_runs,
@@ -29,9 +29,9 @@ def test_multi_edit_registers_parallel_rows():
         "multi_edit",
         {
             "edits": [
-                {"path": "jarvis/a.py", "old_str": "1", "new_str": "2"},
-                {"path": "jarvis/b.py", "old_str": "3", "new_str": "4"},
-                {"path": "jarvis/c.py", "old_str": "5", "new_str": "6"},
+                {"path": "lumo/a.py", "old_str": "1", "new_str": "2"},
+                {"path": "lumo/b.py", "old_str": "3", "new_str": "4"},
+                {"path": "lumo/c.py", "old_str": "5", "new_str": "6"},
             ]
         },
         notify=False,
@@ -39,7 +39,7 @@ def test_multi_edit_registers_parallel_rows():
     runs = list_runs()
     assert len(runs) == 3
     assert show_parallel_file_panel()
-    assert [r["label"] for r in runs] == ["jarvis/a.py", "jarvis/b.py", "jarvis/c.py"]
+    assert [r["label"] for r in runs] == ["lumo/a.py", "lumo/b.py", "lumo/c.py"]
     assert all(r["name"] == "multi_edit" for r in runs)
 
 

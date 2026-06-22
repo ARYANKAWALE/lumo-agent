@@ -1,4 +1,4 @@
-from jarvis.cli import _build_parser, _normalize_web_args
+from lumo.cli import _build_parser, _normalize_web_args
 
 
 def _parse(argv: list[str]):

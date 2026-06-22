@@ -1,5 +1,5 @@
 """Command palette catalog invariants."""
-from jarvis.tui.commands_catalog import COMMANDS
+from lumo.tui.commands_catalog import COMMANDS
 
 
 def test_commands_catalog_has_unique_ids():

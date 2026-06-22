@@ -1,6 +1,6 @@
 import unittest
 
-from jarvis.repl.tool_display import format_tool_output_preview
+from lumo.repl.tool_display import format_tool_output_preview
 
 
 class ToolDisplayTests(unittest.TestCase):

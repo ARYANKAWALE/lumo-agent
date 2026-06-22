@@ -1,6 +1,6 @@
 """Headless TUI tests: ⌃Y clean copy and scroll-follow during streaming.
 
-Uses Textual's Pilot harness via ``asyncio.run`` (no pytest-asyncio needed).
+Uses Textual's Pilot via ``asyncio.run`` (no pytest-asyncio needed).
 External side effects (auto-update, MCP auto-connect, session DB) are stubbed
 so the tests stay hermetic.
 """
@@ -11,12 +11,12 @@ import pytest
 
 @pytest.fixture()
 def hermetic_app(monkeypatch):
-    """JarvisTUI with startup side effects stubbed out."""
-    monkeypatch.setenv("HARNESS_SKIP_UPDATE", "1")
+    """LumoTUI with startup side effects stubbed out."""
+    monkeypatch.setenv("LUMO_SKIP_UPDATE", "1")
 
-    import jarvis.updater as updater
-    import jarvis.mcp.registry as mcp_registry
-    import jarvis.storage.sessions as sessions
+    import lumo.updater as updater
+    import lumo.mcp.registry as mcp_registry
+    import lumo.storage.sessions as sessions
 
     monkeypatch.setattr(updater, "maybe_update_and_reexec", lambda: None)
 
@@ -31,13 +31,13 @@ def hermetic_app(monkeypatch):
     monkeypatch.setattr(sessions, "db_init", lambda: None)
     monkeypatch.setattr(sessions, "db_create_session", lambda model: None)
 
-    from jarvis.tui.app import JarvisTUI
+    from lumo.tui.app import LumoTUI
 
-    return JarvisTUI
+    return LumoTUI
 
 
 def test_ctrl_y_copies_normalized_reply(hermetic_app, monkeypatch):
-    from jarvis import state
+    from lumo import state
 
     copied: list[str] = []
 
@@ -76,7 +76,7 @@ def test_welcome_art_renders_on_launch_and_first(hermetic_app):
             log = app.query_one("#transcript")
             rendered = "\n".join(strip.text for strip in log.lines)
             assert "██" in rendered, "welcome art missing from startup transcript"
-            assert "Harness Agent ready" not in rendered
+            assert "Lumo ready" not in rendered
             mcp_pos = rendered.find("auto-connecting")
             if mcp_pos != -1:
                 assert rendered.find("██") < mcp_pos, "mcp line rendered above art"
@@ -89,7 +89,7 @@ def test_cancel_keeps_partial_reply_and_no_black_screen(hermetic_app):
     partial reply stays in the transcript with an 'interrupted' marker
     (earlier versions deleted it, and a stale virtual_size could leave the
     viewport past the content: a black screen)."""
-    from jarvis import state
+    from lumo import state
 
     async def run() -> None:
         app = hermetic_app()
@@ -104,7 +104,7 @@ def test_cancel_keeps_partial_reply_and_no_black_screen(hermetic_app):
             await pilot.pause(0.2)
 
             state._assistant_stream_ui_active = True
-            await asyncio.to_thread(con.assistant_stream_start, "jarvis")
+            await asyncio.to_thread(con.assistant_stream_start, "lumo")
             await asyncio.to_thread(con.assistant_stream_push, "reply line\n" * 60)
             await asyncio.to_thread(con.assistant_stream_flush)
             # Unflushed tail — must still appear after the abort re-render.
@@ -135,7 +135,7 @@ def test_cancel_does_not_wipe_output_when_trace_off(hermetic_app):
     """Regression: with trace off, the thinking stream 'starts' without ever
     rendering; cancelling then truncated at its anchor, wiping tool panels
     and prints written after it."""
-    from jarvis import state
+    from lumo import state
 
     async def run() -> None:
         app = hermetic_app()
@@ -164,7 +164,7 @@ def test_cancel_keeps_finalized_thinking_and_tool_panels(hermetic_app):
     """Regression: with trace ON, an iteration that streamed thinking and then
     ran tools (no text) left the thinking anchor 'live'; Esc then truncated at
     it — wiping the thinking panel AND every tool panel after it."""
-    from jarvis import state
+    from lumo import state
 
     async def run() -> None:
         app = hermetic_app()
@@ -198,7 +198,7 @@ def test_stale_thinking_anchor_cannot_wipe_next_iteration(hermetic_app):
     iteration N+1 commits text without its own thinking, the commit truncated
     at N's stale anchor, deleting the tool panels in between. The stream layer
     now calls thinking_stream_reset() before each iteration."""
-    from jarvis import state
+    from lumo import state
 
     async def run() -> None:
         app = hermetic_app()
@@ -219,10 +219,10 @@ def test_stale_thinking_anchor_cannot_wipe_next_iteration(hermetic_app):
             # Iteration N+1 begins: stream layer resets thinking state.
             await asyncio.to_thread(con.thinking_stream_reset)
             state._assistant_stream_ui_active = True
-            await asyncio.to_thread(con.assistant_stream_start, "jarvis")
+            await asyncio.to_thread(con.assistant_stream_start, "lumo")
             await asyncio.to_thread(con.assistant_stream_push, "final answer")
             await asyncio.to_thread(
-                con.assistant_stream_commit, "final answer", "jarvis", False,
+                con.assistant_stream_commit, "final answer", "lumo", False,
                 ["iteration-N reasoning"],
             )
             await pilot.pause(0.2)
@@ -251,7 +251,7 @@ def test_stream_does_not_yank_scroll_when_scrolled_up(hermetic_app):
             await pilot.pause(0.2)
 
             # At bottom -> streaming flushes keep following.
-            await asyncio.to_thread(con.assistant_stream_start, "jarvis")
+            await asyncio.to_thread(con.assistant_stream_start, "lumo")
             await asyncio.to_thread(con.assistant_stream_push, "x" * 200)
             await asyncio.to_thread(con.assistant_stream_flush)
             await pilot.pause(0.2)
@@ -273,7 +273,7 @@ def test_stream_does_not_yank_scroll_when_scrolled_up(hermetic_app):
             assert log.scroll_offset.y == y
 
             await asyncio.to_thread(
-                con.assistant_stream_commit, "final reply", "jarvis", False
+                con.assistant_stream_commit, "final reply", "lumo", False
             )
             await pilot.pause(0.2)
             assert log.scroll_offset.y == y

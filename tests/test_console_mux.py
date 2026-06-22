@@ -6,8 +6,8 @@ import queue
 import threading
 import time
 
-from jarvis.web.bridge import WebBridge
-from jarvis.web.console_mux import WebMuxConsole
+from lumo.web.bridge import WebBridge
+from lumo.web.console_mux import WebMuxConsole
 
 
 class _FakePrimary:

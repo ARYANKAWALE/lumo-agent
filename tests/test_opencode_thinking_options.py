@@ -3,10 +3,10 @@ import tempfile
 from pathlib import Path
 from unittest import mock
 
-from jarvis import state
-from jarvis.auth.opencode_client import _opencode_reasoning_options
-from jarvis.commands.control import _handle_think
-from jarvis.tui.app import _is_think_picker_command
+from lumo import state
+from lumo.auth.opencode_client import _opencode_reasoning_options
+from lumo.commands.control import _handle_think
+from lumo.tui.app import _is_think_picker_command
 
 
 class OpenCodeThinkingOptionsTests(unittest.TestCase):
@@ -17,7 +17,7 @@ class OpenCodeThinkingOptionsTests(unittest.TestCase):
         self.assertNotIn("extra_body", options)
 
     def test_think_on_uses_selected_effort(self):
-        # xhigh/minimal are Jarvis-internal labels clamped to valid API values.
+        # xhigh/minimal are Lumo-internal labels clamped to valid API values.
         expected = {"xhigh": "high", "high": "high", "medium": "medium", "low": "low", "minimal": "low"}
         for effort, want in expected.items():
             with self.subTest(effort=effort):
@@ -45,7 +45,7 @@ class OpenCodeThinkingOptionsTests(unittest.TestCase):
         old_mode = state.think_mode
         old_effort = state.think_effort
         try:
-            with mock.patch("jarvis.commands.control.header_panel"), \
+            with mock.patch("lumo.commands.control.header_panel"), \
                     mock.patch.object(state, "save_think_config"):
                 _handle_think("low")
                 self.assertTrue(state.think_mode)
@@ -68,8 +68,8 @@ class OpenCodeThinkingOptionsTests(unittest.TestCase):
         try:
             state.think_mode = True
             state.think_effort = "medium"
-            with mock.patch("jarvis.commands.control.console.print") as mocked_print, \
-                    mock.patch("jarvis.commands.control.header_panel"), \
+            with mock.patch("lumo.commands.control.console.print") as mocked_print, \
+                    mock.patch("lumo.commands.control.header_panel"), \
                     mock.patch.object(state, "save_think_config"):
                 _handle_think("mode")
 
@@ -86,7 +86,7 @@ class OpenCodeThinkingOptionsTests(unittest.TestCase):
         self.assertFalse(_is_think_picker_command("/think high"))
 
     def test_think_config_persists_effort(self):
-        from jarvis.constants import THINK_CONFIG_FILE
+        from lumo.constants import THINK_CONFIG_FILE
         old_mode = state.think_mode
         old_effort = state.think_effort
         old_config = THINK_CONFIG_FILE

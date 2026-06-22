@@ -2,8 +2,8 @@ import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from jarvis import prompt_attachments
-from jarvis.constants import set_cwd
+from lumo import prompt_attachments
+from lumo.constants import set_cwd
 
 
 class PromptAttachmentTests(unittest.TestCase):
@@ -134,7 +134,7 @@ class PromptAttachmentTests(unittest.TestCase):
             self.assertEqual(reg.llm_path_for_label(label), str(sample))
 
     def test_build_attachment_highlights(self):
-        from jarvis.tui.prompt_highlight import build_attachment_highlights
+        from lumo.tui.prompt_highlight import build_attachment_highlights
 
         text = "Look at [image 1] and [csv 2]"
         highlights = build_attachment_highlights(text)

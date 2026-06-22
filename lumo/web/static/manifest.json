@@ -1,0 +1,42 @@
+{
+  "name": "Lumo Remote",
+  "short_name": "Lumo",
+  "description": "Remote control for Lumo AI agent",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#070912",
+  "theme_color": "#c99a3b",
+  "orientation": "portrait",
+  "categories": ["productivity", "developer-tools"],
+  "lang": "en-US",
+  "icons": [
+    {
+      "src": "/static/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/static/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "screenshots": [],
+  "shortcuts": [
+    {
+      "name": "New chat",
+      "short_name": "Chat",
+      "description": "Send a new message to Lumo",
+      "url": "/"
+    },
+    {
+      "name": "Sessions",
+      "short_name": "Sessions",
+      "description": "View and switch sessions",
+      "url": "/?cmd=/session"
+    }
+  ]
+}

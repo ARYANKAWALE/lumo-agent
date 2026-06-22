@@ -1,7 +1,7 @@
 """Tests for web remote port selection."""
 import socket
 
-from jarvis.web.server import resolve_web_port
+from lumo.web.server import resolve_web_port
 
 
 def test_resolve_web_port_skips_busy_port():

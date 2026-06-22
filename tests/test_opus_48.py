@@ -1,6 +1,6 @@
 """Claude Opus 4.8 model registration tests."""
-from jarvis.auth.anthropic_models import anthropic_auth_models_for_picker
-from jarvis.constants.providers import (
+from lumo.auth.anthropic_models import anthropic_auth_models_for_picker
+from lumo.constants.providers import (
     ANTHROPIC_AUTH_MODEL_IDS,
     ANTHROPIC_MODELS,
     MODEL_INFO,
@@ -38,7 +38,7 @@ def test_opus_48_in_model_picker_sources():
 
 
 def test_opus_48_first_in_auth_picker():
-    from jarvis import state
+    from lumo import state
 
     state.anthropic_model_ids = None
     rows = anthropic_auth_models_for_picker()

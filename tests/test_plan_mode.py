@@ -1,9 +1,9 @@
 import unittest
 from unittest import mock
 
-from jarvis import state
-from jarvis.tools.plan import PLAN_MODE_ALLOWED, exit_plan_mode
-from jarvis.tools.router import select_tools
+from lumo import state
+from lumo.tools.plan import PLAN_MODE_ALLOWED, exit_plan_mode
+from lumo.tools.router import select_tools
 
 
 class PlanModeRouterTests(unittest.TestCase):
@@ -15,7 +15,7 @@ class PlanModeRouterTests(unittest.TestCase):
 
     def test_plan_mode_off_excludes_exit_plan_mode(self):
         msgs = [{"role": "user", "content": "fix the login bug"}]
-        with mock.patch("jarvis.tools.router.skill_count", return_value=0):
+        with mock.patch("lumo.tools.router.skill_count", return_value=0):
             tools = select_tools(msgs)
         names = {t["name"] for t in tools}
         self.assertNotIn("exit_plan_mode", names)
@@ -27,7 +27,7 @@ class PlanModeRouterTests(unittest.TestCase):
             {"role": "user", "content": "fix the login bug, click the safari app, search the web"},
         ]
         state.plan_mode = True
-        with mock.patch("jarvis.tools.router.skill_count", return_value=3):
+        with mock.patch("lumo.tools.router.skill_count", return_value=3):
             tools = select_tools(msgs)
         names = {t["name"] for t in tools}
         self.assertIn("exit_plan_mode", names)
@@ -64,7 +64,7 @@ class ExitPlanModeTests(unittest.TestCase):
 
     def test_approve_exits_plan_mode(self):
         with mock.patch(
-            "jarvis.tools.ask_user.ask_user_question",
+            "lumo.tools.ask_user.ask_user_question",
             return_value=self._answer("approve"),
         ):
             out = exit_plan_mode(plan="## Plan\n1. edit foo.py")
@@ -73,7 +73,7 @@ class ExitPlanModeTests(unittest.TestCase):
 
     def test_reject_stays_in_plan_mode(self):
         with mock.patch(
-            "jarvis.tools.ask_user.ask_user_question",
+            "lumo.tools.ask_user.ask_user_question",
             return_value=self._answer("revise"),
         ):
             out = exit_plan_mode(plan="## Plan\n1. edit foo.py")
@@ -96,7 +96,7 @@ class PlanModeSystemPromptTests(unittest.TestCase):
         state.plan_mode = False
 
     def test_plan_block_appended_only_when_active(self):
-        from jarvis.repl.system import _plan_mode_block
+        from lumo.repl.system import _plan_mode_block
         state.plan_mode = False
         self.assertEqual(_plan_mode_block(), "")
         state.plan_mode = True

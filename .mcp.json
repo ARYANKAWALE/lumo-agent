@@ -1,11 +1,3 @@
 {
-  "mcpServers": {
-    "context7": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "@upstash/context7-mcp@latest"
-      ]
-    }
-  }
+  "start": "cd /mnt/c/Users/sanke/lumo-agent && source .venv/bin/activate && python agent.py"
 }
