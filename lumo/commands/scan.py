@@ -133,7 +133,7 @@ Save only what's unusual or distinctive — NOT common tools everyone has.
 
 ## REMINDERS
 - Check `memory_list` first to avoid duplicating existing facts.
-- Use `memory_save` with concise one-line facts (e.g. "Full name: Prajwal Bhimrao Ramteke" not paragraphs).
+- Use `memory_save` with concise one-line facts (e.g. "Full name: Aryan Kawale" not paragraphs).
 - You have full filesystem access — use it to explore thoroughly.
 - Be curious but efficient: prioritize files/directories that are likely to contain useful profile info.
 - When in doubt about whether something is important, ask yourself: "Will this help me serve this user better in a completely new session next week?" If yes, save it. If no, skip it.

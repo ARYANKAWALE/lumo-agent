@@ -169,6 +169,6 @@ Lumo is built as a **multi-provider AI agent** with dynamic tool selection, pers
 
 ---
 
-Built with ❤️ by [Prajwal Ramteke](https://github.com/PrajsRamteke)
+Built with ❤️ by [Aryan Kawale](https://github.com/YOUR_USERNAME/lumo-agent)
 
 [GitHub](https://github.com/YOUR_USERNAME/lumo-agent) · [Issues](https://github.com/YOUR_USERNAME/lumo-agent/issues)

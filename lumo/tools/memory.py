@@ -43,7 +43,7 @@ MEMORY_TOOLS = [
             "properties": {
                 "text": {
                     "type": "string",
-                    "description": "One short fact to save. Use this parameter name, not 'fact'. Example: 'name: Prajwal' or 'prefers concise replies'.",
+                    "description": "One short fact to save. Use this parameter name, not 'fact'. Example: 'name: Aryan' or 'prefers concise replies'.",
                 },
                 "fact": {
                     "type": "string",

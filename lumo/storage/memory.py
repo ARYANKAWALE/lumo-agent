@@ -1,7 +1,7 @@
 """Persistent personal memory — small JSON store of facts about the user.
 
 Shape on disk:
-    {"facts": [{"id": 1, "text": "name: Prajwal", "ts": 1710000000}, ...],
+    {"facts": [{"id": 1, "text": "name: Aryan", "ts": 1710000000}, ...],
      "next_id": 2}
 """
 import json, os, threading, time
