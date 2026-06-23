@@ -25,6 +25,10 @@ version = {attr = "lumo.constants.models.VERSION"}
 [project.scripts]
 lumo = "lumo.cli:main"
 lumo-web = "lumo.web_standalone:main"
+lumo-telegram = "lumo.telegram_bot:main"
+
+[project.optional-dependencies]
+telegram = ["python-telegram-bot>=21.0", "httpx>=0.27"]
 
 [tool.setuptools.packages.find]
 include = ["lumo*"]

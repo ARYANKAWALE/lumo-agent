@@ -239,6 +239,12 @@ class WebHandler(BaseHTTPRequestHandler):
             self._send_json(200, {"ok": ok})
             return
 
+        if path == "/api/silent":
+            silent = bool(data.get("silent", False))
+            self.bridge.silent = silent
+            self._send_json(200, {"ok": True, "silent": silent})
+            return
+
         if path == "/api/respond":
             prompt_id = str(data.get("id") or "").strip()
             if not prompt_id:

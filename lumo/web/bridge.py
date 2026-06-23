@@ -29,6 +29,7 @@ class WebBridge:
         self._history: list[dict[str, Any]] = []
         self._pending: dict[str, PendingPrompt] = {}
         self.token = secrets.token_urlsafe(18)
+        self.silent = False  # When True, suppress console output (Telegram-only mode)
         self._on_submit: Callable[[str], None] | None = None
         self._on_cancel: Callable[[], None] | None = None
         self._on_settings: Callable[[dict[str, Any], Callable[[dict[str, Any]], None]], None] | None = None

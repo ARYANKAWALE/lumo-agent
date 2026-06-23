@@ -12,6 +12,24 @@ import sys
 import time
 
 
+def _extract_text(content) -> str:
+    """Extract plain text from response content blocks."""
+    if isinstance(content, str):
+        return content.strip()
+    texts = []
+    for b in content if isinstance(content, list) else []:
+        if hasattr(b, "type"):
+            if b.type == "text":
+                t = (b.text or "").strip()
+                if t:
+                    texts.append(t)
+        elif isinstance(b, dict) and b.get("type") == "text":
+            t = (b.get("text", "") or "").strip()
+            if t:
+                texts.append(t)
+    return "\n".join(texts)
+
+
 def main() -> None:
     port = 8765
     if len(sys.argv) > 1:
@@ -55,8 +73,18 @@ def main() -> None:
         _state.messages.append(msg)
         if _state.current_session_id:
             from .storage.sessions import db_append_message, db_set_title_if_empty
-            db_append_message(_state.current_session_id, len(_state.messages) - 1, msg)
-            db_set_title_if_empty(_state.current_session_id, text if isinstance(text, str) else text)
+            db_append_message(
+                _state.current_session_id,
+                len(_state.messages) - 1,
+                msg,
+            )
+            db_set_title_if_empty(
+                _state.current_session_id,
+                text if isinstance(text, str) else text,
+            )
+
+        # Emit user message to SSE subscribers (web UI + Telegram bot)
+        bridge.emit("message", {"role": "you", "text": text, "title": "you"})
 
         try:
             while True:
@@ -68,13 +96,40 @@ def main() -> None:
                 _state.messages.append(asst_msg)
                 if _state.current_session_id:
                     from .storage.sessions import db_append_message
-                    db_append_message(_state.current_session_id, len(_state.messages) - 1, asst_msg)
-                more = render_assistant(resp)
+                    db_append_message(
+                        _state.current_session_id,
+                        len(_state.messages) - 1,
+                        asst_msg,
+                    )
+                if bridge.silent:
+                    from .console import console as _con
+                    _con.quiet = True
+                    more = render_assistant(resp)
+                    _con.quiet = False
+                else:
+                    more = render_assistant(resp)
+
+                # Emit assistant response text to SSE subscribers
+                asst_text = _extract_text(resp.content)
+                if asst_text:
+                    bridge.emit(
+                        "message",
+                        {"role": "assistant", "text": asst_text, "title": "lumo"},
+                    )
+
                 if resp.stop_reason == "end_turn" or not more:
                     break
-                if _state.current_session_id and _state.messages and _state.messages[-1] is not asst_msg:
+                if (
+                    _state.current_session_id
+                    and _state.messages
+                    and _state.messages[-1] is not asst_msg
+                ):
                     from .storage.sessions import db_append_message
-                    db_append_message(_state.current_session_id, len(_state.messages) - 1, _state.messages[-1])
+                    db_append_message(
+                        _state.current_session_id,
+                        len(_state.messages) - 1,
+                        _state.messages[-1],
+                    )
         except KeyboardInterrupt:
             pass
         except Exception as e:
@@ -102,7 +157,7 @@ def main() -> None:
     print(f"  {'=' * 40}")
     print(f"  URL:   {lan_url}")
     print(f"  Port:  {bound_port}")
-    print(f"  Token: {bridge.token[:12]}...")
+    print(f"  Token: {bridge.token}")
     print(f"\n  Open the URL on your mobile browser to control Lumo.")
     print(f"  Press Ctrl+C to stop.\n")
 

@@ -1,0 +1,247 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------------------------------------------------------------------------
+   Lumo // AI Command Center — design tokens & base
+   ------------------------------------------------------------------------- */
+
+@layer base {
+  :root {
+    --void: #05060A;
+    --void-100: #0E1118;
+    --void-200: #13161F;
+    --void-300: #1A1E29;
+    --ink: #E6EAF2;
+    --ink-dim: #9DA5B8;
+    --ink-mute: #5C6478;
+    --ink-ghost: #363D4C;
+    --phosphor: #5EFF9F;
+    --plasma: #5DEFFF;
+    --magenta: #FF5DFF;
+    --warn: #FFB800;
+  }
+
+  * {
+    @apply border-white/[0.04];
+    box-sizing: border-box;
+  }
+  html {
+    @apply scroll-smooth;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-void text-ink font-mono overflow-x-hidden;
+    font-feature-settings: 'ss01', 'ss02', 'cv11';
+    background-image:
+      radial-gradient(ellipse 80% 60% at 50% 0%, rgba(94,255,159,0.04), transparent 60%),
+      radial-gradient(ellipse 60% 50% at 0% 80%, rgba(93,239,255,0.03), transparent 60%),
+      radial-gradient(ellipse 60% 50% at 100% 60%, rgba(255,93,255,0.025), transparent 60%);
+  }
+
+  ::selection {
+    background: rgba(94, 255, 159, 0.28);
+    color: #fff;
+    text-shadow: 0 0 8px rgba(94, 255, 159, 0.5);
+  }
+
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: #05060A; }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(94, 255, 159, 0.15);
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover { background: rgba(94, 255, 159, 0.3); }
+}
+
+/* ---------------------------------------------------------------------------
+   Component primitives
+   ------------------------------------------------------------------------- */
+
+@layer components {
+  .container-x {
+    @apply max-w-[1240px] mx-auto px-5 md:px-8 lg:px-12;
+  }
+
+  /* Section eyebrow label — bracketed system tag */
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-2xs font-mono uppercase tracking-widest text-phosphor-300/80;
+  }
+  .eyebrow::before {
+    content: '[';
+    @apply text-phosphor-300/40;
+  }
+  .eyebrow::after {
+    content: ']';
+    @apply text-phosphor-300/40;
+  }
+
+  /* Title — display sans, tight tracking */
+  .title-display {
+    @apply font-sans font-semibold text-3xl md:text-5xl lg:text-6xl leading-[1.05] tracking-[-0.035em] text-ink;
+  }
+  .title-display .accent {
+    background: linear-gradient(180deg, #FFFFFF 0%, #5EFF9F 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .lede {
+    @apply font-sans text-base md:text-lg text-ink-dim max-w-2xl leading-relaxed;
+  }
+
+  /* Buttons */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md font-mono text-sm font-medium transition-all duration-200 select-none cursor-pointer;
+    text-shadow: 0 0 0 currentColor;
+  }
+  .btn-primary {
+    @apply btn bg-phosphor-300 text-void border border-phosphor-300 hover:bg-phosphor-200 hover:shadow-phosphor;
+  }
+  .btn-ghost {
+    @apply btn bg-transparent text-ink-dim border border-white/10 hover:border-phosphor-300/40 hover:text-ink;
+  }
+  .btn-link {
+    @apply inline-flex items-center gap-1.5 font-mono text-sm text-phosphor-300 hover:text-phosphor-200 transition-colors cursor-pointer;
+  }
+
+  /* Keyboard chord */
+  .kbd {
+    @apply inline-flex items-center justify-center min-w-[1.4em] h-[1.5em] px-1.5 rounded-sm
+      bg-void-200 border border-white/10 text-ink-dim font-mono text-2xs leading-none;
+    box-shadow: 0 1px 0 0 rgba(255,255,255,0.04) inset, 0 1px 0 rgba(0,0,0,0.4);
+  }
+
+  /* Terminal-style chrome panel */
+  .panel {
+    @apply relative rounded-lg border border-white/10 bg-void-100/80 backdrop-blur-sm;
+    background-image:
+      linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0) 30%);
+    box-shadow:
+      0 1px 0 0 rgba(255,255,255,0.04) inset,
+      0 30px 60px -20px rgba(0,0,0,0.6);
+  }
+  .panel-glow::after {
+    content: '';
+    @apply absolute inset-0 rounded-lg pointer-events-none opacity-0 transition-opacity duration-500;
+    box-shadow: 0 0 0 1px rgba(94,255,159,0.35), 0 30px 80px -20px rgba(94,255,159,0.2);
+  }
+  .panel-glow:hover::after { opacity: 1; }
+
+  .panel-chrome {
+    @apply flex items-center gap-2 px-4 py-2.5 border-b border-white/5 font-mono text-2xs text-ink-mute;
+  }
+  .panel-chrome .dots {
+    @apply flex items-center gap-1.5;
+  }
+  .panel-chrome .dots span {
+    @apply w-2.5 h-2.5 rounded-full;
+  }
+
+  /* Bracket section corner */
+  .bracket-section {
+    position: relative;
+  }
+  .bracket-section::before,
+  .bracket-section::after {
+    content: '';
+    @apply absolute w-4 h-4 border-phosphor-300/40 pointer-events-none;
+  }
+  .bracket-section::before {
+    @apply top-0 left-0 border-t border-l;
+  }
+  .bracket-section::after {
+    @apply bottom-0 right-0 border-b border-r;
+  }
+
+  /* Animated grid background layer */
+  .bg-grid-layer {
+    @apply absolute inset-0 pointer-events-none;
+    background-image:
+      linear-gradient(rgba(94,255,159,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(94,255,159,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, #000 30%, transparent 80%);
+  }
+
+  /* Scanline overlay */
+  .scanlines {
+    @apply absolute inset-0 pointer-events-none opacity-[0.06];
+    background: repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 2px,
+      rgba(255,255,255,0.15) 3px,
+      transparent 4px
+    );
+    mix-blend-mode: overlay;
+  }
+
+  /* Noise overlay */
+  .noise {
+    @apply absolute inset-0 pointer-events-none opacity-[0.04];
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Inline tag */
+  .tag {
+    @apply inline-flex items-center gap-1.5 px-2 py-0.5 rounded-sm font-mono text-2xs uppercase tracking-widest
+      bg-phosphor-300/10 text-phosphor-300 border border-phosphor-300/20;
+  }
+  .tag-plasma {
+    @apply tag bg-plasma-300/10 text-plasma-300 border-plasma-300/20;
+  }
+  .tag-magenta {
+    @apply tag bg-magenta-400/10 text-magenta-400 border-magenta-400/20;
+  }
+  .tag-warn {
+    @apply tag bg-warn-400/10 text-warn-400 border-warn-400/20;
+  }
+  .tag-mute {
+    @apply inline-flex items-center gap-1.5 px-2 py-0.5 rounded-sm font-mono text-2xs uppercase tracking-widest
+      bg-white/[0.03] text-ink-mute border border-white/5;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Utility layers
+   ------------------------------------------------------------------------- */
+
+@layer utilities {
+  .text-glow-phosphor {
+    text-shadow: 0 0 8px rgba(94,255,159,0.45), 0 0 24px rgba(94,255,159,0.18);
+  }
+  .text-glow-plasma {
+    text-shadow: 0 0 8px rgba(93,239,255,0.45), 0 0 24px rgba(93,239,255,0.18);
+  }
+  .border-glow-phosphor {
+    box-shadow: 0 0 0 1px rgba(94,255,159,0.4), 0 0 24px rgba(94,255,159,0.15);
+  }
+
+  .mask-fade-y {
+    mask-image: linear-gradient(180deg, transparent, #000 12%, #000 88%, transparent);
+  }
+  .mask-fade-x {
+    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  }
+  .mask-radial {
+    mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, #000 40%, transparent 90%);
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    filter: blur(4px);
+    transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+                filter 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform, filter;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
