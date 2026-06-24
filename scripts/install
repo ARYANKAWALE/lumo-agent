@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-REPO_URL="${ATLAS_REPO_URL:-https://github.com/YOUR_USERNAME/atlas-agent.git}"
-BRANCH="${ATLAS_BRANCH:-main}"
-INSTALL_DIR="${ATLAS_INSTALL_DIR:-${HOME}/.local/share/atlas-agent}"
+REPO_URL="${LUMO_REPO_URL:-https://github.com/YOUR_USERNAME/lumo-agent.git}"
+BRANCH="${LUMO_BRANCH:-main}"
+INSTALL_DIR="${LUMO_INSTALL_DIR:-${HOME}/.local/share/lumo-agent}"
 
 need_cmd() {
   if ! command -v "$1" >/dev/null 2>&1; then
@@ -49,7 +49,7 @@ choose_python() {
     done
   fi
 
-  echo "error: Atlas requires Python 3.10 or newer" >&2
+  echo "error: Lumo requires Python 3.10 or newer" >&2
   echo "install one, for example: brew install python@3.11" >&2
   exit 1
 }
@@ -88,7 +88,7 @@ append_path_to_profile() {
   fi
   {
     echo
-    echo "# Atlas command"
+    echo "# Lumo command"
     echo "${line}"
   } >> "${profile}"
 }
@@ -148,7 +148,7 @@ need_cmd git
 PYTHON="$(choose_python)"
 
 BIN_DIR="$(choose_bin_dir)"
-LINK="${BIN_DIR}/atlas"
+LINK="${BIN_DIR}/lumo"
 
 if [ -d "${INSTALL_DIR}/.git" ]; then
   echo "updating ${INSTALL_DIR}"
@@ -157,7 +157,7 @@ if [ -d "${INSTALL_DIR}/.git" ]; then
   git -C "${INSTALL_DIR}" pull --ff-only origin "${BRANCH}"
 elif [ -e "${INSTALL_DIR}" ]; then
   echo "error: ${INSTALL_DIR} exists but is not a git checkout" >&2
-  echo "set ATLAS_INSTALL_DIR to another path or move that folder first" >&2
+  echo "set LUMO_INSTALL_DIR to another path or move that folder first" >&2
   exit 1
 else
   echo "cloning ${REPO_URL} -> ${INSTALL_DIR}"
@@ -194,15 +194,15 @@ if [ -e "${LINK}" ] && [ ! -L "${LINK}" ]; then
   exit 1
 fi
 
-ln -sfn "${INSTALL_DIR}/.venv/bin/atlas" "${LINK}"
+ln -sfn "${INSTALL_DIR}/.venv/bin/lumo" "${LINK}"
 
 echo
-echo "Atlas installed."
+echo "Lumo installed."
 echo "Command: ${LINK}"
 
 case ":${PATH}:" in
   *":${BIN_DIR}"*)
-    echo "Run from any project folder: atlas"
+    echo "Run from any project folder: lumo"
     ;;
   *)
     echo
@@ -213,7 +213,7 @@ case ":${PATH}:" in
       bash) echo "Reload your shell: source ~/.bashrc" ;;
       *) echo "Reload your shell profile, or open a new terminal." ;;
     esac
-    echo "Then run: atlas"
+    echo "Then run: lumo"
     echo "For this terminal only, run: export PATH=\"${BIN_DIR}:\$PATH\""
     ;;
 esac

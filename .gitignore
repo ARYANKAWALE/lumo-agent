@@ -5,7 +5,6 @@ dist/
 build/
 .venv/
 node_modules/
-.atlas/
 .lumo/
 
 # macOS

@@ -138,6 +138,9 @@ export const INSTALL_CMD_UNIX = 'curl -fsSL https://raw.githubusercontent.com/AR
 export const INSTALL_CMD_WIN = 'iwr -Uri https://raw.githubusercontent.com/ARYANKAWALE/lumo-agent/main/scripts/install.ps1 | iex'
 export const INSTALL_CMD_WIN_CURL = 'curl.exe -fsSL https://raw.githubusercontent.com/ARYANKAWALE/lumo-agent/main/scripts/install | bash'
 
+/** Default install command (Unix) — used by the command palette copy action */
+export const INSTALL_CMD = INSTALL_CMD_UNIX
+
 export const INSTALL_STEPS = [
   { num: '01', title: 'open a terminal', desc: 'requires Python 3.10+ (Windows, macOS, or Linux).' },
   { num: '02', title: 'run the installer', desc: 'creates a venv, installs deps, and registers the `lumo` command.' },

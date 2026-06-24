@@ -24,7 +24,7 @@ choose_python() {
     fi
   done
 
-  echo "error: Atlas requires Python 3.10 or newer" >&2
+  echo "error: Lumo requires Python 3.10 or newer" >&2
   echo "install one, for example: brew install python@3.11" >&2
   exit 1
 }
@@ -63,7 +63,7 @@ append_path_to_profile() {
   fi
   {
     echo
-    echo "# Atlas command"
+    echo "# Lumo command"
     echo "${line}"
   } >> "${profile}"
 }
@@ -120,7 +120,7 @@ PY
 
 PYTHON="$(choose_python)"
 BIN_DIR="$(choose_bin_dir)"
-LINK="${BIN_DIR}/atlas"
+LINK="${BIN_DIR}/lumo"
 
 cd "${ROOT}"
 
@@ -151,13 +151,13 @@ if [ -e "${LINK}" ] && [ ! -L "${LINK}" ]; then
   exit 1
 fi
 
-ln -sfn "${ROOT}/.venv/bin/atlas" "${LINK}"
+ln -sfn "${ROOT}/.venv/bin/lumo" "${LINK}"
 
-echo "installed: ${LINK} -> ${ROOT}/.venv/bin/atlas"
+echo "installed: ${LINK} -> ${ROOT}/.venv/bin/lumo"
 
 case ":${PATH}:" in
   *":${BIN_DIR}:"*)
-    echo "ready: run 'atlas' from any project folder"
+    echo "ready: run 'lumo' from any project folder"
     ;;
   *)
     ensure_path_in_profile "${BIN_DIR}"
@@ -167,7 +167,7 @@ case ":${PATH}:" in
       bash) echo "reload your shell: source ~/.bashrc" ;;
       *) echo "reload your shell profile, or open a new terminal" ;;
     esac
-    echo "then run: atlas"
+    echo "then run: lumo"
     echo "for this terminal only, run: export PATH=\"${BIN_DIR}:\$PATH\""
     ;;
 esac

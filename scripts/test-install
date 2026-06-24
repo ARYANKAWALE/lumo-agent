@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Test the Atlas install script in an isolated environment.
+# Test the Lumo install script in an isolated environment.
 #
-# Does NOT touch your real ~/.local, ~/.zshrc, or existing atlas install.
+# Does NOT touch your real ~/.local, ~/.zshrc, or existing lumo install.
 # Uses a throwaway HOME under /tmp (or a Docker container if you pass --docker).
 #
 # Usage:
@@ -15,14 +15,14 @@
 #   bash scripts/test-install --docker
 #
 #   # Test a specific branch:
-#   JARVIS_BRANCH=my-branch bash scripts/test-install
+#   LUMO_BRANCH=my-branch bash scripts/test-install
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 MODE="${1:-remote}"
-RUN_ID="atlas-install-test-$(date +%s)"
+RUN_ID="lumo-install-test-$(date +%s)"
 TEST_HOME="/tmp/${RUN_ID}"
-INSTALL_DIR="${TEST_HOME}/.local/share/harness-agent"
+INSTALL_DIR="${TEST_HOME}/.local/share/lumo-agent"
 BIN_DIR="${TEST_HOME}/.local/bin"
 LOG_FILE="/tmp/${RUN_ID}.log"
 
@@ -36,28 +36,28 @@ trap cleanup EXIT
 run_remote_install() {
   mkdir -p "${TEST_HOME}/.local/bin"
   export HOME="${TEST_HOME}"
-  export JARVIS_INSTALL_DIR="${INSTALL_DIR}"
-  export JARVIS_BIN_DIR="${BIN_DIR}"
-  export JARVIS_BRANCH="${JARVIS_BRANCH:-main}"
+  export LUMO_INSTALL_DIR="${INSTALL_DIR}"
+  export LUMO_BIN_DIR="${BIN_DIR}"
+  export LUMO_BRANCH="${LUMO_BRANCH:-main}"
 
   echo "==> isolated HOME: ${HOME}"
   echo "==> install dir:   ${INSTALL_DIR}"
   echo "==> bin dir:       ${BIN_DIR}"
-  echo "==> branch:        ${JARVIS_BRANCH}"
+  echo "==> branch:        ${LUMO_BRANCH}"
   echo "==> log:           ${LOG_FILE}"
   echo
 
-  curl -fsSL "https://raw.githubusercontent.com/PrajsRamteke/harness-agent/${JARVIS_BRANCH}/scripts/install" \
+  curl -fsSL "https://raw.githubusercontent.com/PrajsRamteke/lumo-agent/${LUMO_BRANCH}/scripts/install" \
     | bash 2>&1 | tee "${LOG_FILE}"
 }
 
 run_local_install() {
   mkdir -p "${TEST_HOME}/.local/bin"
   export HOME="${TEST_HOME}"
-  export JARVIS_INSTALL_DIR="${INSTALL_DIR}"
-  export JARVIS_BIN_DIR="${BIN_DIR}"
-  export JARVIS_REPO_URL="file://${ROOT}"
-  export JARVIS_BRANCH="$(git -C "${ROOT}" rev-parse --abbrev-ref HEAD 2>/dev/null || echo main)"
+  export LUMO_INSTALL_DIR="${INSTALL_DIR}"
+  export LUMO_BIN_DIR="${BIN_DIR}"
+  export LUMO_REPO_URL="file://${ROOT}"
+  export LUMO_BRANCH="$(git -C "${ROOT}" rev-parse --abbrev-ref HEAD 2>/dev/null || echo main)"
 
   echo "==> testing LOCAL repo: ${ROOT}"
   echo "==> isolated HOME:      ${HOME}"
@@ -72,13 +72,13 @@ verify() {
   echo
   echo "==> verifying install..."
 
-  if [ ! -x "${INSTALL_DIR}/.venv/bin/atlas" ]; then
-    echo "FAIL: atlas binary missing at ${INSTALL_DIR}/.venv/bin/atlas" >&2
+  if [ ! -x "${INSTALL_DIR}/.venv/bin/lumo" ]; then
+    echo "FAIL: lumo binary missing at ${INSTALL_DIR}/.venv/bin/lumo" >&2
     exit 1
   fi
 
-  if [ ! -L "${BIN_DIR}/atlas" ]; then
-    echo "FAIL: symlink missing at ${BIN_DIR}/atlas" >&2
+  if [ ! -L "${BIN_DIR}/lumo" ]; then
+    echo "FAIL: symlink missing at ${BIN_DIR}/lumo" >&2
     exit 1
   fi
 
@@ -86,7 +86,7 @@ verify() {
 import importlib
 import sys
 
-required = ("anthropic", "openai", "rich", "textual", "mcp", "atlas")
+required = ("anthropic", "openai", "rich", "textual", "mcp", "lumo")
 missing = []
 for name in required:
     try:
@@ -100,11 +100,11 @@ if missing:
 print("OK: all required packages import")
 PY
 
-  "${INSTALL_DIR}/.venv/bin/atlas" --help >/dev/null
-  echo "OK: atlas --help"
+  "${INSTALL_DIR}/.venv/bin/lumo" --help >/dev/null
+  echo "OK: lumo --help"
 
   # Confirm we did not touch the real home install paths
-  if [ -d "${HOME}/.local/share/harness-agent" ] && [ "${HOME}" != "${TEST_HOME}" ]; then
+  if [ -d "${HOME}/.local/share/lumo-agent" ] && [ "${HOME}" != "${TEST_HOME}" ]; then
     echo "WARN: unexpected real home path touched" >&2
   fi
 
@@ -113,7 +113,7 @@ PY
   echo "Full log: ${LOG_FILE}"
   if [ "${KEEP:-0}" = "1" ]; then
     echo "Kept test home at: ${TEST_HOME}"
-    echo "Try: ${BIN_DIR}/atlas --help"
+    echo "Try: ${BIN_DIR}/lumo --help"
   else
     echo "Test artifacts will be removed on exit (set KEEP=1 to keep them)."
   fi
@@ -125,23 +125,23 @@ run_docker() {
     exit 1
   fi
 
-  local branch="${JARVIS_BRANCH:-main}"
+  local branch="${LUMO_BRANCH:-main}"
   echo "==> running install inside ubuntu:24.04 (branch: ${branch})"
   echo "==> log: ${LOG_FILE}"
   echo
 
   docker run --rm \
-    -e "JARVIS_BRANCH=${branch}" \
+    -e "LUMO_BRANCH=${branch}" \
     ubuntu:24.04 bash -lc '
       set -euo pipefail
       apt-get update -qq
       DEBIAN_FRONTEND=noninteractive apt-get install -y -qq curl git python3 python3-venv python3-pip ca-certificates >/dev/null
       export HOME=/root
-      export JARVIS_INSTALL_DIR=/opt/atlas-test
-      export JARVIS_BIN_DIR=/usr/local/bin
-      curl -fsSL "https://raw.githubusercontent.com/PrajsRamteke/harness-agent/${JARVIS_BRANCH}/scripts/install" | bash
-      atlas --help >/dev/null
-      /opt/atlas-test/.venv/bin/python -c "import openai, anthropic, atlas; print(\"imports OK\")"
+      export LUMO_INSTALL_DIR=/opt/lumo-test
+      export LUMO_BIN_DIR=/usr/local/bin
+      curl -fsSL "https://raw.githubusercontent.com/PrajsRamteke/lumo-agent/${LUMO_BRANCH}/scripts/install" | bash
+      lumo --help >/dev/null
+      /opt/lumo-test/.venv/bin/python -c "import openai, anthropic, lumo; print(\"imports OK\")"
       echo "PASS: docker install test succeeded"
     ' 2>&1 | tee "${LOG_FILE}"
 }
