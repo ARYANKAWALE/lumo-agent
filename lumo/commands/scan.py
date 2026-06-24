@@ -63,8 +63,8 @@ You are running a one-time system scan to build a durable user profile. Follow t
 Discover who this user is — their identity, work, projects, interests, development environment, and anything else that would be genuinely useful for you to know across future sessions. Save only IMPORTANT, DURABLE facts to memory using `memory_save`. Skip transient data.
 
 ## TOOLS YOU CAN USE
-- `fast_find` — search the entire Mac by filename (milliseconds via Spotlight). Use this FIRST for broad searches.
-- `read_file` — read config files, dotfiles, shell profiles, source code.
+- `fast_find(query, ext, kind, path)` — filename search. **ALWAYS** scope with `path` (e.g. `path="C:/Users/..."`). Never search the whole filesystem without a path.
+- `read_file` — read config files, shell profiles, source code.
 - `read_document` — read PDFs, spreadsheets, markdown, plain text.
 - `read_image_text` / `read_images_text` — OCR screenshots, photos, ID documents.
 - `search_code` — find patterns in codebases.
@@ -76,41 +76,39 @@ Discover who this user is — their identity, work, projects, interests, develop
 ## SCAN WORKFLOW (follow in order)
 
 ### Phase 1 — Identity
-1. `run_bash` → `id -F` (macOS full name), `git config --global user.name`, `git config --global user.email`
-2. `read_file` → `~/.gitconfig`, `~/.ssh/id_*.pub` for SSH emails
-3. `fast_find` query=".zshrc" or read `~/.zshrc`, `~/.zshenv`, `~/.bash_profile` — extract exports, aliases, env vars
-4. `fast_find` query=".env" kind="file" path="~/Desktop" — read any .env files for project context
+1. `run_bash` → `whoami`, `git config --global user.name`, `git config --global user.email`
+2. `read_file` → `~/.gitconfig` or `~/.ssh/id_*.pub` for SSH emails
+3. `read_file` → environment config files (`.env`, shell profiles) — extract exports, env vars
+4. `fast_find` query=".env" kind="file" path="." — read any .env files for project context
 5. `memory_save` each unique identity fact
 
 ### Phase 2 — Documents & Media
-Search the Desktop, Downloads, Documents, and home folder for:
-- Resumes, CVs, student IDs, certificates, ID cards (keywords: resume, cv, student, id_card, aadhar, pan, voter, license, passport, birth, marksheet, degree, diploma, transcript, certificate)
-- Screenshots with potentially useful info (keywords: screenshot, screen, capture, photo)
+Search the project root, Desktop, Documents for:
+- Resumes, CVs, student IDs, certificates, ID cards (keywords: resume, cv, certificate)
+- Screenshots with potentially useful info (keywords: screenshot)
 - Notes files, pinned context, markdown files
 
-Use: `fast_find` with appropriate queries and ext filters, then `read_document` or `read_image_text` on the matches. Extract key info and save via `memory_save`.
+Use: `fast_find` with scoped path and ext filters, then `read_document` or `read_image_text` on matches. Extract key info and save via `memory_save`.
 
 ### Phase 3 — Projects & Work
-1. Find git repos: `fast_find` query=".git" kind="folder" path="~/Desktop" — look for project roots
+1. Find git repos: `dir` / `.git` folders under common project directories
 2. For each significant repo: check origin remote, main language, purpose
-3. Check known work paths like `~/Desktop`
+3. Check known work paths like the project root
 4. `read_file` on `package.json`, `README.md`, `pyproject.toml`, `Cargo.toml` for project metadata
 5. `memory_save` project summaries (name, git origin, purpose)
 
 ### Phase 4 — Development Environment
 Quick check for installed tools (run each command):
-- `node --version`, `npm --version`, `python3 --version`
+- `node --version`, `npm --version`, `python3 --version` or `python --version`
 - `cargo --version`, `rustc --version`, `go version`, `java -version`
-- `brew --version`, `nvm --version`, `bun --version`
-- `code --version` (VS Code), `cursor --version` (Cursor)
+- `code --version` (VS Code)
 Save only what's unusual or distinctive — NOT common tools everyone has.
 
 ### Phase 5 — Interests & Personal
-1. Look at Desktop folders, personal project names for hobby signals
-2. Check if there's a `~/Desktop` or similar personal folder
-3. Any anime, gaming, music, photography, or other interest signals in folder names, notes, wallpaper files
-4. `fast_find` query="anime" or "attack" or "aot" in Desktop/Downloads
-5. `memory_save` any interesting personal facts
+1. Look at project folders, personal project names for hobby signals
+2. Check Desktop folders and personal file names
+3. Any anime, gaming, music, photography, or other interest signals in folder names, notes
+4. `memory_save` any interesting personal facts
 
 ## WHAT TO SAVE (use memory_save for each)
 ✓ Full name, email, usernames (GitHub, etc.)

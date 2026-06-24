@@ -136,7 +136,7 @@ export default function Hero({ onOpenPalette }) {
                 v0.2.0 · stable
               </span>
               <span className="text-ink-mute">·</span>
-              <span className="text-ink-mute">terminal-native ai agent</span>
+              <span className="text-ink-mute">ai agent</span>
             </div>
 
             <h1 className="title-display">
@@ -147,7 +147,7 @@ export default function Hero({ onOpenPalette }) {
 
             <p className="lede">
               Chat with any model. Run any tool. Edit files, execute shell, browse the web,
-              control macOS — from <span className="text-ink">one TUI</span>.
+              execute commands — from <span className="text-ink">one TUI</span>.
               No daemon. No cloud. No telemetry.
             </p>
 

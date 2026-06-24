@@ -20,7 +20,7 @@ export default function Footer() {
               </span>
             </div>
             <p className="font-mono text-2xs text-ink-mute max-w-xs leading-relaxed">
-              A terminal-native AI agent. Multi-provider. Streaming. 50+ tools.
+              An open-source AI agent. Multi-provider. Streaming. 50+ tools.
               Built for the command line.
             </p>
             <p className="font-mono text-2xs text-ink-mute pt-1 flex items-center gap-1.5">

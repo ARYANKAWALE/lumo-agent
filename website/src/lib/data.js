@@ -31,7 +31,7 @@ export const CAPABILITIES = [
   { icon: Brain, title: 'Persistent Memory', desc: 'Remembers facts across sessions. Save lessons learned from previous tasks for future recall.', tag: 'state' },
   { icon: Plug, title: 'MCP Support', desc: 'Model Context Protocol — connect external tools, databases, APIs as first-class agent resources.', tag: 'ext' },
   { icon: CreditCard, title: 'Cost Tracking', desc: '/cost shows token usage and estimated USD per session. Full transparency on every provider.', tag: 'ops' },
-  { icon: Monitor, title: 'macOS Control', desc: 'Launch/focus/quit apps, click UI elements, type text, AppleScript, clipboard, notifications, TTS.', tag: 'os' },
+  { icon: Monitor, title: 'System Control', desc: 'Automate apps, type text, manage clipboard, send notifications, TTS — platform-native integration.', tag: 'os' },
   { icon: Palette, title: 'Themes', desc: 'Built-in themes — dark, light, neon, terminal. Switch anytime with /theme.', tag: 'ui' },
   { icon: Slash, title: 'Slash Commands', desc: '/help, /model, /agent, /skill, /clear, /cost, /logout, /theme — full command palette.', tag: 'ui' },
   { icon: Database, title: 'SQLite Persistence', desc: 'Sessions, memory, agents, skills, custom commands, settings — stored locally in SQLite.', tag: 'state' },
@@ -114,13 +114,13 @@ export const PROVIDERS = [
 ]
 
 export const FAQS = [
-  { q: 'What is Lumo?', a: "Lumo is a terminal-native AI agent that lives in your project folder. You talk to it, it uses tools — reads/writes files, runs shell commands, searches code, uses git, controls macOS apps, and browses the web. Built entirely for the command line with a rich TUI on top of Textual." },
+  { q: 'What is Lumo?', a: "Lumo is an AI agent that lives in your project folder. You talk to it, it uses tools — reads/writes files, runs shell commands, searches code, uses git, and browses the web. Built for the command line with a rich TUI on top of Textual." },
   { q: 'Do I need an API key?', a: 'No. Lumo has a built-in free tier that works immediately. For more advanced models (Claude, GPT-4, etc.), bring your own API key from Anthropic, OpenRouter, or OpenCode.' },
-  { q: 'Does Lumo work on Linux / WSL?', a: 'Yes. Core agent features (chat, files, shell, git, web) work on any platform with Python 3.10+. macOS-specific features (GUI control, AppleScript) are auto-detected and enabled only on macOS.' },
-  { q: 'Is it secure?', a: 'Lumo runs entirely locally. API keys are stored in macOS Keychain (or a local encrypted store). All tool operations are scoped to your project directory. No telemetry, no cloud dependency — just your terminal and your chosen AI provider.' },
-  { q: 'Can I use my own MCP servers?', a: 'Yes. Full MCP support. Configure servers in ~/.config/lumo-agent/mcp.json or per-project .lumo/mcp.json. Any MCP-compatible tool becomes available to the agent.' },
+  { q: 'Does Lumo work on Linux / WSL?', a: 'Yes. Core agent features (chat, files, shell, git, web) work on any platform with Python 3.10+.' },
+  { q: 'Is it secure?', a: 'Lumo runs entirely locally. API keys are stored in your system credential store or a local encrypted file. All tool operations are scoped to your project directory. No telemetry, no cloud dependency — just your terminal and your chosen AI provider.' },
+  { q: 'Can I use my own MCP servers?', a: 'Yes. Full MCP support. Configure servers in your config directory or per-project .lumo/mcp.json. Any MCP-compatible tool becomes available to the agent.' },
   { q: 'How do I switch models or providers?', a: 'Use /model in the TUI to open the model picker. Switch between providers (Anthropic, OpenRouter, OpenCode Go/Zen, OpenAI Codex, Kimchi, Free) and specific models. Set LUMO_PROVIDER env var to pin a provider.' },
-  { q: 'How is this different from Claude Code?', a: 'Lumo is provider-agnostic — it works with Anthropic, OpenRouter, and others. Rich Textual TUI, persistent memory, cost tracking, extensive macOS control. Fully open source, designed as a general-purpose terminal AI agent.' },
+  { q: 'How is this different from Claude Code?', a: 'Lumo is provider-agnostic — it works with Anthropic, OpenRouter, and others. Rich Textual TUI, persistent memory, cost tracking, system integration. Fully open source, designed as a general-purpose terminal AI agent.' },
 ]
 
 export const HERO_BOOT_LINES = [
@@ -134,10 +134,18 @@ export const HERO_BOOT_LINES = [
 
 export const HERO_ROTATE = ['edit.', 'search.', 'ship.', 'refactor.', 'debug.', 'explain.', 'control.']
 
-export const INSTALL_CMD = 'curl -fsSL https://raw.githubusercontent.com/ARYANKAWALE/lumo-agent/main/scripts/install | bash'
+export const INSTALL_CMD_UNIX = 'curl -fsSL https://raw.githubusercontent.com/ARYANKAWALE/lumo-agent/main/scripts/install | bash'
+export const INSTALL_CMD_WIN = 'iwr -Uri https://raw.githubusercontent.com/ARYANKAWALE/lumo-agent/main/scripts/install.ps1 | iex'
+export const INSTALL_CMD_WIN_CURL = 'curl.exe -fsSL https://raw.githubusercontent.com/ARYANKAWALE/lumo-agent/main/scripts/install | bash'
 
 export const INSTALL_STEPS = [
-  { num: '01', title: 'open a terminal', desc: 'requires Python 3.10+ on macOS, Linux, or WSL.' },
+  { num: '01', title: 'open a terminal', desc: 'requires Python 3.10+ (Windows, macOS, or Linux).' },
   { num: '02', title: 'run the installer', desc: 'creates a venv, installs deps, and registers the `lumo` command.' },
+  { num: '03', title: 'run `lumo` anywhere', desc: 'cd into any project. first launch prompts auth or uses the free tier.' },
+]
+
+export const INSTALL_STEPS_WIN = [
+  { num: '01', title: 'open PowerShell', desc: 'requires Python 3.10+ installed and on PATH.' },
+  { num: '02', title: 'run the installer', desc: 'downloads and runs the PowerShell install script.' },
   { num: '03', title: 'run `lumo` anywhere', desc: 'cd into any project. first launch prompts auth or uses the free tier.' },
 ]
