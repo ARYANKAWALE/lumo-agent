@@ -1,0 +1,30 @@
+# Auto detect text files
+* text=auto
+
+# Python
+*.py text diff=python
+
+# Shell
+*.sh text eol=lf
+*.bash text eol=lf
+
+# Markdown
+*.md text
+
+# Config
+*.json text
+*.yml text
+*.yaml text
+*.toml text
+*.cfg text
+*.ini text
+
+# Lock files
+package-lock.json -diff
+skills-lock.json -diff
+
+# Binary
+*.png binary
+*.jpg binary
+*.ico binary
+*.svg text

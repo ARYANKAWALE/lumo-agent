@@ -11,12 +11,11 @@ import { HERO_BOOT_LINES, HERO_ROTATE } from '@/lib/data'
 
 function lineGlyph(kind) {
   switch (kind) {
-    case 'sys':    return { glyph: '✦', cls: 'text-magenta-400' }
-    case 'ok':     return { glyph: '●', cls: 'text-phosphor-300' }
-    case 'info':   return { glyph: '◆', cls: 'text-plasma-300' }
-    case 'warn':   return { glyph: '▲', cls: 'text-warn-400' }
-    case 'prompt': return { glyph: '❯', cls: 'text-phosphor-300' }
-    default:       return { glyph: '·', cls: 'text-ink-mute' }
+    case 'prompt': return { glyph: '❯', cls: 'text-phosphor-300', label: 'you' }
+    case 'think':  return { glyph: '◇', cls: 'text-plasma-300', label: 'think' }
+    case 'act':    return { glyph: '▸', cls: 'text-magenta-400', label: 'act' }
+    case 'ok':     return { glyph: '●', cls: 'text-phosphor-300', label: 'done' }
+    default:       return { glyph: '·', cls: 'text-ink-mute', label: '' }
   }
 }
 
@@ -40,9 +39,9 @@ function BootSequence() {
 
   return (
     <div className="p-5 md:p-6 min-h-[300px]">
-      <div className="space-y-1.5">
+      <div className="space-y-2">
         {HERO_BOOT_LINES.slice(0, shown).map((line, i) => {
-          const { glyph, cls } = lineGlyph(line.kind)
+          const { glyph, cls, label } = lineGlyph(line.kind)
           return (
             <div
               key={i}
@@ -56,18 +55,27 @@ function BootSequence() {
                   <span className="inline-block w-[8px] h-[14px] bg-phosphor-300 align-middle animate-cursor-blink ml-0.5 rounded-[1px]" />
                 </span>
               ) : (
-                <span className="text-ink-dim">
-                  {line.text.split('·').map((part, idx, arr) => (
-                    <span key={idx}>
-                      <span className={idx === 0 ? 'text-ink' : ''}>{part.trim()}</span>
-                      {idx < arr.length - 1 && <span className="text-ink-ghost px-1.5">·</span>}
-                    </span>
-                  ))}
+                <span className="flex items-baseline gap-2.5 min-w-0">
+                  <span className={`shrink-0 text-2xs uppercase tracking-widest ${cls} opacity-70 w-12`}>{label}</span>
+                  <span className="text-ink-dim truncate">
+                    {line.text.split('·').map((part, idx, arr) => (
+                      <span key={idx}>
+                        <span className={idx === 0 ? 'text-ink' : ''}>{part.trim()}</span>
+                        {idx < arr.length - 1 && <span className="text-ink-ghost px-1.5">·</span>}
+                      </span>
+                    ))}
+                  </span>
                 </span>
               )}
             </div>
           )
         })}
+        {shown >= HERO_BOOT_LINES.length && (
+          <div className="flex items-center gap-2 pt-2 text-2xs text-ink-mute animate-fade-in">
+            <span className="w-1.5 h-1.5 rounded-full bg-phosphor-300 animate-pulse" />
+            waiting for next goal…
+          </div>
+        )}
       </div>
     </div>
   )
@@ -133,22 +141,19 @@ export default function Hero({ onOpenPalette }) {
             <div className="flex items-center gap-2 text-2xs font-mono">
               <span className="flex items-center gap-1.5 px-2 py-1 rounded-sm bg-phosphor-300/10 border border-phosphor-300/20 text-phosphor-300">
                 <span className="w-1.5 h-1.5 rounded-full bg-phosphor-300 animate-pulse" />
-                v0.2.0 · stable
+                autonomous agent · v0.2.0
               </span>
-              <span className="text-ink-mute">·</span>
-              <span className="text-ink-mute">ai agent</span>
             </div>
 
             <h1 className="title-display">
-              your AI lives in
+              give it a goal.
               <br />
-              the <span className="accent">command line</span>.
+              it <span className="accent">gets it done</span>.
             </h1>
 
             <p className="lede">
-              Chat with any model. Run any tool. Edit files, execute shell, browse the web,
-              execute commands — from <span className="text-ink">one TUI</span>.
-              No daemon. No cloud. No telemetry.
+              Lumo is an AI agent for your terminal. It reasons, runs tools, and loops
+              until the task is complete — <span className="text-ink">any model, fully local</span>.
             </p>
 
             <div className="flex flex-wrap items-center gap-3 pt-2">
@@ -187,15 +192,15 @@ export default function Hero({ onOpenPalette }) {
           </div>
 
           {/* RIGHT — terminal demo column */}
-          <div className="relative animate-boot">
+            <div className="relative animate-boot">
             <div className="absolute -top-6 left-2 text-2xs font-mono text-ink-mute flex items-center gap-2">
               <span className="text-phosphor-300">┌─</span>
-              <span>live · cold boot demo</span>
+              <span>live · agent loop</span>
             </div>
 
             <TerminalPanel
               title="lumo · ~/project · main"
-              status="ready"
+              status="running"
               glow
               contentClassName="bg-void-100/40"
             >

@@ -1,22 +1,22 @@
 import { useState } from 'react'
+import { Apple, MonitorSmartphone } from 'lucide-react'
 import { TerminalPanel } from '@/components/ui/TerminalPanel'
 import { CodeBlock } from '@/components/ui/CodeBlock'
 import { Reveal } from '@/components/ui/Reveal'
 import { cn } from '@/lib/cn'
 import {
-  INSTALL_CMD_UNIX, INSTALL_CMD_WIN_CURL,
-  INSTALL_STEPS, INSTALL_STEPS_WIN
+  INSTALL_CMD_UNIX, INSTALL_CMD_WIN,
+  INSTALL_STEPS, INSTALL_STEPS_WIN,
 } from '@/lib/data'
 
 const TABS = [
-  { id: 'unix', label: 'Unix-style', prompt: '$' },
-  { id: 'win',  label: 'PowerShell', prompt: '>' },
+  { id: 'unix', label: 'macOS / Linux', icon: Apple },
+  { id: 'win',  label: 'Windows', icon: MonitorSmartphone },
 ]
 
 export default function Install() {
   const [tab, setTab] = useState('unix')
   const unixMode = tab === 'unix'
-  const cmd = unixMode ? INSTALL_CMD_UNIX : INSTALL_CMD_WIN_CURL
   const steps = unixMode ? INSTALL_STEPS : INSTALL_STEPS_WIN
   const prompt = unixMode ? '$' : '>'
 
@@ -26,11 +26,10 @@ export default function Install() {
         <div className="mb-14 space-y-4 max-w-3xl">
           <div className="eyebrow">module · install</div>
           <h2 className="title-display">
-            ship it in <span className="accent">one command.</span>
+            one line. <span className="accent">any terminal.</span>
           </h2>
           <p className="lede">
-            Open a terminal. Paste the line. You're running Lumo in under a minute —
-            free tier works without any config.
+            Paste it into your terminal — running in under a minute, no config required.
           </p>
         </div>
 
@@ -38,51 +37,76 @@ export default function Install() {
           {/* Platform toggle */}
           <Reveal>
             <div className="flex gap-1 rounded-md border border-white/10 bg-void-200/70 p-1 w-fit">
-              {TABS.map((t) => (
-                <button
-                  key={t.id}
-                  type="button"
-                  onClick={() => setTab(t.id)}
-                  className={cn(
-                    'px-3 py-1.5 text-xs font-medium rounded-sm transition-all',
-                    tab === t.id
-                      ? 'bg-phosphor-300/20 text-phosphor-300 shadow-sm'
-                      : 'text-ink-mute hover:text-ink'
-                  )}
-                >
-                  {t.label}
-                </button>
-              ))}
+              {TABS.map((t) => {
+                const Icon = t.icon
+                return (
+                  <button
+                    key={t.id}
+                    type="button"
+                    onClick={() => setTab(t.id)}
+                    className={cn(
+                      'flex items-center gap-2 px-3.5 py-1.5 text-xs font-medium rounded-sm transition-all',
+                      tab === t.id
+                        ? 'bg-phosphor-300/20 text-phosphor-300 shadow-sm'
+                        : 'text-ink-mute hover:text-ink'
+                    )}
+                  >
+                    <Icon size={13} />
+                    {t.label}
+                  </button>
+                )
+              })}
             </div>
           </Reveal>
 
           {/* Primary install panel */}
           <Reveal>
             <TerminalPanel
-              title={unixMode ? 'install · curl + bash' : 'install · curl.exe + bash'}
+              title={unixMode ? 'install · curl + bash' : 'install · powershell'}
               status="recommended"
               glow
               contentClassName="p-5 md:p-6 space-y-4"
             >
-              <CodeBlock copy={cmd} prompt={prompt}>
-                <span className="text-ink">{unixMode ? 'curl -fsSL ' : 'curl.exe -fsSL '}</span>
-                <span className="text-plasma-300">https://raw.githubusercontent.com/ARYANKAWALE/lumo-agent/main/scripts/install</span>
-                <span className="text-ink"> | bash</span>
-              </CodeBlock>
+              {unixMode ? (
+                <CodeBlock copy={INSTALL_CMD_UNIX} prompt="$">
+                  <span className="text-ink">curl -fsSL </span>
+                  <span className="text-plasma-300">https://raw.githubusercontent.com/ARYANKAWALE/lumo-agent/main/scripts/install</span>
+                  <span className="text-ink"> | bash</span>
+                </CodeBlock>
+              ) : (
+                <CodeBlock copy={INSTALL_CMD_WIN} prompt=">">
+                  <span className="text-ink">irm </span>
+                  <span className="text-plasma-300">https://raw.githubusercontent.com/ARYANKAWALE/lumo-agent/main/scripts/install.ps1</span>
+                  <span className="text-ink"> | iex</span>
+                </CodeBlock>
+              )}
+
               <CodeBlock
-                copy={unixMode ? 'source ~/.profile\nlumo' : 'refreshenv\nlumo'}
+                copy={unixMode ? 'source ~/.zshrc && lumo' : 'lumo'}
                 prompt={prompt}
               >
-                <span className="text-ink">{unixMode ? 'source ' : 'refreshenv'}</span>
-                {unixMode && <span className="text-warn-400">~/.profile </span>}
-                {unixMode && <span className="text-ink-mute">&amp;&amp; </span>}
-                <span className="text-phosphor-300 font-semibold"> lumo</span>
+                {unixMode ? (
+                  <>
+                    <span className="text-ink">source </span>
+                    <span className="text-warn-400">~/.zshrc </span>
+                    <span className="text-ink-mute">&amp;&amp; </span>
+                    <span className="text-phosphor-300 font-semibold">lumo</span>
+                  </>
+                ) : (
+                  <>
+                    <span className="text-phosphor-300 font-semibold">lumo</span>
+                    <span className="text-ink-mute pl-3"># open a new terminal first</span>
+                  </>
+                )}
               </CodeBlock>
-              {!unixMode && (
-                <p className="text-2xs text-ink-mute leading-relaxed pt-1 border-t border-white/5">
-                  WSL or Git Bash recommended. <code className="text-phosphor-300/80">curl.exe</code> is the real curl binary — the PowerShell alias <code className="text-warn-400/80">curl</code> maps to Invoke-WebRequest and does not accept <code className="text-warn-400/80">-fsSL</code>.
-                </p>
-              )}
+
+              <p className="text-2xs text-ink-mute leading-relaxed pt-1 border-t border-white/5">
+                Requires <code className="text-phosphor-300/80">Python 3.10+</code> and{' '}
+                <code className="text-phosphor-300/80">git</code>.
+                {unixMode
+                  ? ' Installs a venv and registers the lumo command on your PATH.'
+                  : ' No admin rights needed — everything installs under your user profile.'}
+              </p>
             </TerminalPanel>
           </Reveal>
 
@@ -102,35 +126,6 @@ export default function Install() {
                 </div>
               ))}
             </div>
-          </Reveal>
-
-          {/* Cheatsheet */}
-          <Reveal delay={200}>
-            <TerminalPanel
-              title="cheatsheet · ./lumo --help"
-              contentClassName="p-5 md:p-6 space-y-2.5"
-            >
-              <CodeBlock copy="lumo" prompt={prompt}>
-                <span className="text-phosphor-300 font-semibold">lumo</span>
-                <span className="text-ink-mute pl-3"># start the TUI (default)</span>
-              </CodeBlock>
-              <CodeBlock copy="lumo --help" prompt={prompt}>
-                <span className="text-phosphor-300 font-semibold">lumo </span>
-                <span className="text-warn-400">--help</span>
-                <span className="text-ink-mute pl-3"># see all options</span>
-              </CodeBlock>
-              <CodeBlock copy={'lumo -p "summarize recent git log"'} prompt={prompt}>
-                <span className="text-phosphor-300 font-semibold">lumo </span>
-                <span className="text-warn-400">-p </span>
-                <span className="text-plasma-300">"summarize recent git log"</span>
-                <span className="text-ink-mute pl-3"># headless prompt</span>
-              </CodeBlock>
-              <CodeBlock copy="lumo --legacy" prompt={prompt}>
-                <span className="text-phosphor-300 font-semibold">lumo </span>
-                <span className="text-warn-400">--legacy</span>
-                <span className="text-ink-mute pl-3"># legacy Rich REPL mode</span>
-              </CodeBlock>
-            </TerminalPanel>
           </Reveal>
         </div>
       </div>

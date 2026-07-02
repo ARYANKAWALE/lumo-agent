@@ -37,8 +37,8 @@ path_has() {
 }
 
 choose_bin_dir() {
-  if [ -n "${JARVIS_BIN_DIR:-}" ]; then
-    echo "${JARVIS_BIN_DIR}"
+  if [ -n "${LUMO_BIN_DIR:-}" ]; then
+    echo "${LUMO_BIN_DIR}"
     return
   fi
 

@@ -5,7 +5,15 @@ dist/
 build/
 .venv/
 node_modules/
-.lumo/
+
+# Project-level config (agents, skills, commands) IS tracked.
+# Only ignore token files and user-specific content.
+.lumo/bridge_token.txt
+.lumo/telegram_token.txt
+.lumo/settings.json
+
+# Environment (local overrides — not committed)
+.env
 
 # macOS
 .DS_Store

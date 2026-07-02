@@ -3,15 +3,12 @@ import { Reveal } from '@/components/ui/Reveal'
 import { cn } from '@/lib/cn'
 
 const tagColors = {
-  core:  'tag',
-  ui:    'tag-plasma',
-  os:    'tag-magenta',
-  net:   'tag-plasma',
-  ops:   'tag-warn',
-  state: 'tag',
-  ext:   'tag-magenta',
-  vcs:   'tag-warn',
-  auth:  'tag',
+  think:   'tag-plasma',
+  act:     'tag-magenta',
+  observe: 'tag',
+  state:   'tag-warn',
+  net:     'tag-plasma',
+  core:    'tag',
 }
 
 export default function Capabilities() {
@@ -19,13 +16,12 @@ export default function Capabilities() {
     <section id="capabilities" className="relative py-24 md:py-32">
       <div className="container-x relative">
         <div className="mb-14 space-y-4 max-w-3xl">
-          <div className="eyebrow">module · capabilities</div>
+          <div className="eyebrow">module · agent</div>
           <h2 className="title-display">
-            53+ tools. <span className="accent">one prompt.</span>
+            not a chatbot. <span className="accent">an agent.</span>
           </h2>
           <p className="lede">
-            Every capability is a callable tool. Streaming, parallel dispatch, persistent
-            memory, multi-provider auth — all wired into a single Textual TUI.
+            It thinks, acts, and observes — on its own, until the work is done.
           </p>
         </div>
 

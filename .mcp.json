@@ -1,3 +1,54 @@
 {
-  "start": "cd /mnt/c/Users/sanke/lumo-agent && source .venv/bin/activate && python agent.py"
+  "servers": {
+    "filesystem": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "/mnt/c/Users/sanke"],
+      "env": {
+        "NODE_PATH": "/mnt/c/Program Files/nodejs/node_modules"
+      }
+    },
+    "sqlite": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-sqlite", "--db-path", "/mnt/c/Users/sanke/lumo-agent/lumo/storage/sessions.db"],
+      "env": {
+        "NODE_PATH": "/mnt/c/Program Files/nodejs/node_modules"
+      }
+    },
+    "github": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-github"],
+      "env": {
+        "GITHUB_TOKEN": "${GITHUB_TOKEN}",
+        "NODE_PATH": "/mnt/c/Program Files/nodejs/node_modules"
+      }
+    },
+    "web-research": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@anthropic-ai/mcp-server-web-research"],
+      "env": {
+        "NODE_PATH": "/mnt/c/Program Files/nodejs/node_modules"
+      }
+    },
+    "memory": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-memory"],
+      "env": {
+        "NODE_PATH": "/mnt/c/Program Files/nodejs/node_modules"
+      }
+    },
+    "sequential-thinking": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-sequential-thinking"],
+      "env": {
+        "NODE_PATH": "/mnt/c/Program Files/nodejs/node_modules"
+      }
+    }
+  },
+  "auto_connect": ["filesystem", "sqlite", "memory", "sequential-thinking"]
 }

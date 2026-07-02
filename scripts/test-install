@@ -47,7 +47,7 @@ run_remote_install() {
   echo "==> log:           ${LOG_FILE}"
   echo
 
-  curl -fsSL "https://raw.githubusercontent.com/PrajsRamteke/lumo-agent/${LUMO_BRANCH}/scripts/install" \
+  curl -fsSL "https://raw.githubusercontent.com/ARYANKAWALE/lumo-agent/${LUMO_BRANCH}/scripts/install" \
     | bash 2>&1 | tee "${LOG_FILE}"
 }
 
@@ -139,7 +139,7 @@ run_docker() {
       export HOME=/root
       export LUMO_INSTALL_DIR=/opt/lumo-test
       export LUMO_BIN_DIR=/usr/local/bin
-      curl -fsSL "https://raw.githubusercontent.com/PrajsRamteke/lumo-agent/${LUMO_BRANCH}/scripts/install" | bash
+      curl -fsSL "https://raw.githubusercontent.com/ARYANKAWALE/lumo-agent/${LUMO_BRANCH}/scripts/install" | bash
       lumo --help >/dev/null
       /opt/lumo-test/.venv/bin/python -c "import openai, anthropic, lumo; print(\"imports OK\")"
       echo "PASS: docker install test succeeded"

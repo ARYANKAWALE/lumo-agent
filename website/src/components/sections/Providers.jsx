@@ -15,13 +15,12 @@ export default function Providers() {
     <section id="providers" className="relative py-24 md:py-32">
       <div className="container-x">
         <div className="mb-14 space-y-4 max-w-3xl">
-          <div className="eyebrow">module · providers</div>
+          <div className="eyebrow">module · models</div>
           <h2 className="title-display">
-            choose your <span className="accent">backend.</span>
+            any model. <span className="accent">your choice.</span>
           </h2>
           <p className="lede">
-            Lumo is free and open-source. Pick a provider — or skip setup and use the
-            built-in free tier immediately.
+            Pick a provider — or skip setup and use the built-in free tier.
           </p>
         </div>
 

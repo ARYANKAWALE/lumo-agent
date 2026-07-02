@@ -1,65 +1,101 @@
-# CLAUDE.md
+# Lumo Agent — Developer Guide
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
-
-## Commands
+## Quick Start
 
 ```bash
-# Set up development environment (run from repo root, one step at a time)
-python3 -m venv .venv
-source .venv/bin/activate    # Windows: .venv\Scripts\activate
-pip install -e .             # installs deps + registers `lumo`
-lumo --help                  # verify CLI
-
-# Run the TUI (default)
-lumo
-# or:
-python agent.py
-
-# Run legacy Rich REPL
-python agent.py --legacy
-
-# Run unit tests
-pip install pytest
-python -m pytest tests/ -q
+# One-shot setup
+make setup          # creates .venv, installs deps, sets up git hooks
+source .venv/bin/activate
+make run            # starts the TUI
 ```
 
-`pip install -r requirements.txt` installs libraries only (no `lumo` entry point). Prefer `pip install -e .` for local development. See `requirements.txt` header for the full verified sequence.
+## Common Tasks
 
-## Environment Variables
-
-- `ANTHROPIC_API_KEY` — bypass auth prompt (pins provider to Anthropic)
-- `OPENROUTER_API_KEY` — OpenRouter key (pins provider to OpenRouter if no Anthropic state exists)
-- `OPENCODE_API_KEY` — OpenCode Go key
-- `OPENCODE_ZEN_API_KEY` — OpenCode Zen key
-- `LUMO_PROVIDER` — pin provider explicitly: `anthropic`, `openrouter`, `opencode`, or `opencode_zen`
-- `CLAUDE_MODEL` — override default model (default: `sonnet-4-6`)
-- `LUMO_MAX_PARALLEL_TOOLS` — max concurrent tool workers (default/cap: 64)
-- `LUMO_BUNDLE_MAX_CHARS` — max chars in resolve_context/read_bundle output (default: 120000)
-- `LUMO_BUNDLE_PER_FILE_MAX` — per-file cap inside a bundle (default: 20000)
-- `LUMO_BUNDLE_MODE` — default for resolve_context: `full` | `skeleton` | `manifest` (default: skeleton)
-- `LUMO_BUNDLE_MODE_READ` — default for read_bundle (default: full)
-- `LUMO_HTTP_READ_TIMEOUT` — streaming response timeout in seconds (default: 240 OpenRouter, 600 direct)
-- `LUMO_HTTP_CONNECT_TIMEOUT` — connection timeout (default: 30)
-- `LUMO_STREAM_REPLY` — set to `0` to disable live streaming of assistant text
+| Task | Command |
+|------|---------|
+| Run TUI | `make run` |
+| Run Web UI | `make run-web` |
+| Run Telegram bot | `make run-telegram` |
+| Run tests | `make test` |
+| Run with coverage | `make test-cov` |
+| Lint check | `make lint` |
+| Auto-fix lint | `make lint-fix` |
+| Generate docs | `make docs` |
+| Create backup | `make backup` |
+| Health check | `scripts/health-check.sh` |
+| Full setup | `scripts/setup-full.sh` |
+| Benchmark | `scripts/benchmark.sh` |
+| Release | `scripts/deploy.sh [patch\|minor\|major]` |
 
 ## Architecture
 
-`agent.py` is a thin entrypoint that routes to either `lumo/tui/app.py` (Textual TUI, default) or `lumo/main.py` (Rich REPL, `--legacy`).
+```
+agent.py                 → Entry: routes to TUI or Rich REPL
+lumo/
+├── tools/               → Tool implementations + schemas
+├── auth/                → API key / OAuth / provider factory
+├── repl/                → Stream handling, response rendering, context
+├── tui/                 → Textual app, command palette, MCP modal
+├── mcp/                 → MCP server management (config, registry, scope)
+├── storage/             → SQLite sessions, memory, skills, agents
+├── commands/            → Slash command handlers
+├── utils/               → Shared helpers (logging, etc.)
+├── constants/           → Paths, models, providers, system prompt
+├── web/                 → Web UI server
+├── state.py             → Module-level mutable globals
+├── cli.py               → CLI entry points
+└── bootstrap.py         → One-shot startup configuration
+```
 
-### Package layout (`lumo/`)
+## Key Decisions
 
-| Subpackage | Role |
-|---|---|
-| `auth/` | Auth orchestration: API key, OAuth PKCE, OpenRouter, OpenCode, unified client factory |
-| `tools/` | All tool implementations + schema routing |
-| `tools/router.py` | Dynamic tool selection |
-| `tools/schemas_core.py` / `schemas_mac.py` | JSON schema definitions for tool groups |
-| `repl/` | Stream handling, response rendering, hallucination guard, context trimming |
-| `tui/` | Textual app, command palette, session/model/agent/skill pickers, MCP modal |
-| `commands/` | Slash command handlers |
-| `storage/` | SQLite sessions, user memory, agents, skills, custom commands, settings |
-| `mcp/` | MCP server management |
-| `utils/` | Shared helpers |
-| `state.py` | Module-level mutable globals |
-| `constants/` | Paths, model names, OAuth endpoints, system prompt, provider identifiers |
+- **Async-first** for I/O (tool calls, MCP, HTTP streaming)
+- **Sync** for CPU-bound stdlib operations
+- **Error convention**: return `(result, error_string)` tuples
+- **Logging**: use `log()` from `lumo/utils/log.py`
+- **State**: module-level mutables in `lumo/state.py`
+
+## MCP System
+
+- **Project scope**: `.mcp.json` in repo root (auto-loaded)
+- **Global scope**: `~/.config/lumo-agent/mcp.json` (toggle with `/mcp global on`)
+- Also reads from `~/.claude.json`, `~/.cursor/mcp.json`, etc. when global scope is on
+- Server types: `stdio` (command+args) or `sse` (url+headers)
+
+## Testing
+
+```bash
+make test           # pytest with verbose output
+make test-cov       # with coverage report
+make test-watch     # re-run on file changes
+```
+
+## Release Process
+
+```bash
+scripts/deploy.sh patch    # bump, tag, push (v1.0.0 → v1.0.1)
+scripts/deploy.sh minor    # v1.0.0 → v1.1.0
+scripts/deploy.sh major    # v1.0.0 → v2.0.0
+```
+
+## Environment Variables
+
+| Variable | Purpose |
+|----------|---------|
+| `ANTHROPIC_API_KEY` | Bypass auth, use Anthropic directly |
+| `OPENROUTER_API_KEY` | Use OpenRouter provider |
+| `OPENCODE_API_KEY` | OpenCode API key |
+| `OPENCODE_ZEN_API_KEY` | OpenCode Zen API key |
+| `LUMO_PROVIDER` | Pin provider: `anthropic`, `openrouter`, `opencode`, `opencode_zen` |
+| `CLAUDE_MODEL` | Override model (default: `sonnet-4-6`) |
+| `LUMO_MAX_PARALLEL_TOOLS` | Max concurrent tool workers (default: 64) |
+| `LUMO_BUNDLE_MAX_CHARS` | Max char output for resolve_context/read_bundle |
+| `LUMO_HTTP_READ_TIMEOUT` | Streaming response timeout (seconds) |
+| `LUMO_STREAM_REPLY` | Set to `0` to disable live streaming |
+
+## Pro Tips
+
+- **Slash commands**: `/help`, `/model`, `/mcp`, `/agent`, `/skill`, `/memory`, `/session`
+- **Agent configs**: stored in `~/.config/lumo-agent/agents/` or `.lumo/agents/`
+- **Skills**: modular prompt extensions in `~/.config/lumo-agent/skills/` or `.lumo/skills/`
+- **Session history**: SQLite at `~/.config/lumo-agent/sessions.db`

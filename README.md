@@ -19,18 +19,29 @@ Lumo is a **terminal-native AI agent** that lives in your terminal. You talk to 
 
 ```bash
 brew install python@3.11
-curl -fsSL https://raw.githubusercontent.com/YOUR_USERNAME/lumo-agent/main/scripts/install | bash
+curl -fsSL https://raw.githubusercontent.com/ARYANKAWALE/lumo-agent/main/scripts/install | bash
 source ~/.zshrc
 lumo
 ```
 
-**Already have Python 3.10+:**
+**macOS / Linux (already have Python 3.10+):**
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/YOUR_USERNAME/lumo-agent/main/scripts/install | bash
-source ~/.zshrc
+curl -fsSL https://raw.githubusercontent.com/ARYANKAWALE/lumo-agent/main/scripts/install | bash
+source ~/.zshrc   # or ~/.bashrc
 lumo
 ```
+
+**Windows (PowerShell / Windows Terminal):**
+
+```powershell
+irm https://raw.githubusercontent.com/ARYANKAWALE/lumo-agent/main/scripts/install.ps1 | iex
+# open a new terminal, then:
+lumo
+```
+
+> Requires Python 3.10+ and git on PATH. The Windows installer sets everything
+> up under your user profile — no admin rights needed.
 
 ---
 
@@ -64,8 +75,16 @@ lumo
 
 ### One-command install (recommended)
 
+**macOS / Linux:**
+
 ```bash
-curl -fsSL https://raw.githubusercontent.com/YOUR_USERNAME/lumo-agent/main/scripts/install | bash
+curl -fsSL https://raw.githubusercontent.com/ARYANKAWALE/lumo-agent/main/scripts/install | bash
+```
+
+**Windows (PowerShell):**
+
+```powershell
+irm https://raw.githubusercontent.com/ARYANKAWALE/lumo-agent/main/scripts/install.ps1 | iex
 ```
 
 After install, open a **new terminal**, go to any project, and run:
@@ -77,7 +96,7 @@ lumo
 ### Development setup
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/lumo-agent.git
+git clone https://github.com/ARYANKAWALE/lumo-agent.git
 cd lumo-agent
 python3 -m venv .venv
 source .venv/bin/activate
@@ -169,6 +188,6 @@ Lumo is built as a **multi-provider AI agent** with dynamic tool selection, pers
 
 ---
 
-Built with ❤️ by [Aryan Kawale](https://github.com/YOUR_USERNAME/lumo-agent)
+Built with ❤️ by [Aryan Kawale](https://github.com/ARYANKAWALE/lumo-agent)
 
-[GitHub](https://github.com/YOUR_USERNAME/lumo-agent) · [Issues](https://github.com/YOUR_USERNAME/lumo-agent/issues)
+[GitHub](https://github.com/ARYANKAWALE/lumo-agent) · [Issues](https://github.com/ARYANKAWALE/lumo-agent/issues)

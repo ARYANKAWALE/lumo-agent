@@ -85,7 +85,7 @@ export default function FAQ() {
             answers, <span className="accent">/help</span> style.
           </h2>
           <p className="lede">
-            Common questions about Lumo. Anything missing? Open an issue on GitHub.
+            Anything missing? Open an issue on GitHub.
           </p>
         </div>
 
